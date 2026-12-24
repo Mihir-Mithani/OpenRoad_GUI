@@ -1,0 +1,109 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/riscv32i/u70_ar1.0_m4_d0.8/1_synth.odb
+read_sdc ./results/sky130hd/riscv32i/u70_ar1.0_m4_d0.8/1_synth.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There are 65 input ports missing set_input_delay.
+Warning: There are 995 unconstrained endpoints.
+number instances in verilog is 5035
+initialize_floorplan -utilization 70 -aspect_ratio 1.0 -core_space 4 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 70.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (4.000, 4.000) snapped to (4.140, 5.440).
+[INFO IFP-0001] Added 109 rows of 652 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 308.370 308.370 ) um
+[INFO IFP-0101] Core BBox: (  4.140  5.440 ) ( 304.060 301.920 ) um
+[INFO IFP-0102] Core area:                        88920.282 um^2
+[INFO IFP-0103] Total instances area:             63155.571 um^2
+[INFO IFP-0104] Effective utilization:                0.710
+[INFO IFP-0105] Number of instances:                   5035
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+[INFO RSZ-0042] Inserted 32 tie sky130_fd_sc_hd__conb_1 instances.
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.028 |     -108.8 |    263 | dp.rf.rf\[0\]\[30\]$_DFFE_PP_/D
+       1* |       0 |      15 |        0 |      0 |     4 |    +0.1% |   -0.614 |      -20.1 |    102 | aluout[28]
+       2* |       0 |      26 |        0 |      0 |     9 |    +0.1% |   -0.432 |       -0.9 |      3 | aluout[28]
+       3* |       0 |      31 |        0 |      0 |    13 |    +0.2% |   -0.304 |       -0.6 |      3 | aluout[28]
+       4* |       0 |      37 |        0 |      0 |    14 |    +0.2% |   -0.250 |       -0.3 |      2 | aluout[28]
+       5* |       0 |      41 |        0 |      0 |    15 |    +0.2% |   -0.222 |       -0.3 |      2 | aluout[28]
+       6* |       0 |      45 |        0 |      0 |    15 |    +0.2% |   -0.181 |       -0.2 |      2 | aluout[28]
+       7* |       0 |      47 |        0 |      0 |    15 |    +0.3% |   -0.170 |       -0.2 |      2 | aluout[28]
+       8* |       0 |      50 |        0 |      0 |    15 |    +0.3% |   -0.152 |       -0.2 |      1 | aluout[28]
+       9* |       0 |      51 |        0 |      0 |    15 |    +0.3% |   -0.148 |       -0.1 |      1 | aluout[28]
+      10* |       0 |      53 |        0 |      0 |    15 |    +0.3% |   -0.136 |       -0.1 |      1 | aluout[28]
+      11* |       0 |      55 |        0 |      0 |    15 |    +0.3% |   -0.126 |       -0.1 |      1 | aluout[28]
+      12* |       0 |      57 |        0 |      0 |    15 |    +0.4% |   -0.117 |       -0.1 |      1 | aluout[28]
+      13* |       0 |      58 |        0 |      0 |    15 |    +0.4% |   -0.101 |       -0.1 |      1 | aluout[28]
+      14* |       0 |      60 |        0 |      0 |    15 |    +0.4% |   -0.096 |       -0.1 |      1 | aluout[28]
+      15* |       0 |      61 |        0 |      0 |    15 |    +0.4% |   -0.091 |       -0.1 |      1 | aluout[28]
+      16* |       0 |      61 |        0 |      0 |    15 |    +0.4% |   -0.091 |       -0.1 |      1 | aluout[28]
+      17* |       0 |      61 |        0 |      0 |    16 |    +0.4% |   -0.067 |       -0.1 |      1 | aluout[28]
+      18* |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+      19* |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+      20* |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+      21* |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+      22* |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+    final |       0 |      63 |        0 |      0 |    16 |    +0.4% |   -0.065 |       -0.1 |      1 | aluout[28]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 63 instances: 63 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 16 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 1.08s
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 63526 um^2 71% utilization.
+write_db ./results/sky130hd/riscv32i/u70_ar1.0_m4_d0.8/2_1_floorplan.odb
+write_sdc -no_timestamp ./results/sky130hd/riscv32i/u70_ar1.0_m4_d0.8/2_1_floorplan.sdc
+Elapsed time: 0:02.07[h:]min:sec. CPU time: user 2.05 sys 0.08 (103%). Peak memory: 132244KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          2        2     1.03      129 4527b5cbe1
+2_1_floorplan          .sdc                                       af540143a1

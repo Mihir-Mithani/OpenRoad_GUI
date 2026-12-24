@@ -1,0 +1,88 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/ibex/u70_ar1.0_m4_d0.8/3_3_place_gp.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/ibex/u70_ar1.0_m4_d0.8/2_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+estimate_parasitics -placement
+[INFO GPL-0098] Initialize gpl and estimate target density.
+[WARNING GPL-0186] Binary search didn't converge after 20 iterations. The best density found was 1, with an overflow of 0.24748.
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 641 violating endpoints
+[INFO RSZ-0154] Identified 2 critical arithmetic instances
+[INFO RSZ-0160] 0 arithmetic instances have swapped to improve 'setup' target
+global_placement -incremental -density 0.9999999403953552
+[INFO GPL-0190] Using 1 of 2 threads for placement: one per core, SMT siblings idle.
+[INFO GPL-0083] Execute incremental mode global placement.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  4.140  5.440 ) ( 433.780 432.480 ) um
+[INFO GPL-0016] Core area:                  183473.466 um^2
+[INFO GPL-0036] Movable instances area:     151510.310 um^2
+[INFO GPL-0037] Total instances area:       154593.267 um^2
+[INFO GPL-0035] Pin density area adjust:     13383.878 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:             18907
+[INFO GPL-0007] Movable instances:               16443
+[INFO GPL-0008] Fixed instances:                  2464
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  16601
+[INFO GPL-0011] Number of pins:                  59744
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 437.805 437.805 ) um
+[INFO GPL-0013] Placement BBox: (  4.140  5.440 ) ( 433.780 432.480 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                183473.466 um^2
+[INFO GPL-0017] Fixed instances area:         3082.957 um^2
+[INFO GPL-0018] Movable instances area:     164894.189 um^2
+[INFO GPL-0019] Utilization:                    91.410 %
+[INFO GPL-0020] Standard cells area:        164894.189 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0154] Identified 16443 placed instances
+[INFO GPL-0155] Identified 0 not placed instances
+[INFO GPL-0156] Identified all instances as placed. Skipping incremental mode
+Perform buffer insertion and gate resizing...
+repair_design -verbose -match_cell_footprint
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     16617
+     1000 |     +0.0% |       0 |       0 |             0 |     15617
+     2000 |     +0.0% |       0 |       0 |             0 |     14617
+     3000 |     +0.0% |       0 |       0 |             0 |     13617
+     4000 |     +0.0% |       0 |       0 |             0 |     12617
+     5000 |     +0.0% |       0 |       0 |             0 |     11617
+     6000 |     +0.0% |       0 |       0 |             0 |     10617
+     7000 |     +0.0% |       0 |       0 |             0 |      9617
+     8000 |     +0.0% |       0 |       0 |             0 |      8617
+     9000 |     +0.0% |       0 |       0 |             0 |      7617
+    10000 |     +0.0% |       0 |       0 |             0 |      6617
+    11000 |     +0.0% |       0 |       0 |             0 |      5617
+    12000 |     +0.0% |       0 |       0 |             0 |      4617
+    13000 |     +0.0% |       0 |       0 |             0 |      3617
+    14000 |     +0.0% |       0 |       0 |             0 |      2617
+    15000 |     +0.0% |       0 |       0 |             0 |      1617
+    16000 |     +0.0% |       0 |       0 |             0 |       617
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 1.08s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 154593 um^2 84% utilization.
+Instance count before 18907, after 18907
+Pin count before 59496, after 59496
+write_db ./results/sky130hd/ibex/u70_ar1.0_m4_d0.8/3_4_place_resized.odb
+Elapsed time: 0:13.30[h:]min:sec. CPU time: user 13.07 sys 0.22 (99%). Peak memory: 332976KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb         13       13     1.00      325 965e59ba79

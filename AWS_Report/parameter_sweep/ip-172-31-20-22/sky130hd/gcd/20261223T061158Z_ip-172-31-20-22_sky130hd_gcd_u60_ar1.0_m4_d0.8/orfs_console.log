@@ -1,0 +1,609 @@
+OPENROAD: /home/ubuntu/OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/home/ubuntu/OpenROAD-flow-scripts/flow'
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_1_floorplan floorplan
+Running floorplan.tcl, stage 2_1_floorplan
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/1_synth.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/1_synth.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 223
+initialize_floorplan -utilization 60 -aspect_ratio 1.0 -core_space 4 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 60.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (4.000, 4.000) snapped to (4.140, 5.440).
+[INFO IFP-0001] Added 22 rows of 134 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 70.095 70.095 ) um
+[INFO IFP-0101] Core BBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO IFP-0102] Core area:                         3688.538 um^2
+[INFO IFP-0103] Total instances area:              2313.469 um^2
+[INFO IFP-0104] Effective utilization:                0.627
+[INFO IFP-0105] Number of instances:                    222
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+[INFO RSZ-0042] Inserted 2 tie sky130_fd_sc_hd__conb_1 instances.
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 84 violating endpoints
+[INFO RSZ-0154] Identified 1 critical arithmetic instances
+[INFO ODB-0496] swapMaster sanity check passed (0 failures)
+[INFO RSZ-0160] 1 arithmetic instances have swapped to improve 'setup' target
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -2.094 |      -94.2 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       1* |       0 |       5 |        0 |      0 |     6 |    +0.0% |   -1.902 |      -80.8 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       2* |       0 |       8 |        0 |      0 |    10 |    +0.3% |   -1.893 |      -77.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       3* |       0 |      10 |        0 |      0 |    13 |    +0.4% |   -1.882 |      -75.8 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       4* |       0 |      12 |        0 |      0 |    14 |    +0.9% |   -1.872 |      -75.3 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       5* |       0 |      13 |        0 |      0 |    14 |    +1.0% |   -1.854 |      -75.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       6* |       0 |      14 |        0 |      0 |    14 |    +1.0% |   -1.851 |      -75.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       7* |       0 |      17 |        0 |      0 |    15 |    +1.0% |   -1.802 |      -72.8 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       8* |       0 |      19 |        0 |      0 |    15 |    +1.5% |   -1.735 |      -69.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+       9* |       0 |      20 |        0 |      0 |    15 |    +1.5% |   -1.719 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      10* |       0 |      20 |        0 |      0 |    15 |    +1.5% |   -1.719 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      11* |       0 |      20 |        0 |      0 |    15 |    +1.5% |   -1.719 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      12* |       0 |      20 |        0 |      0 |    15 |    +1.5% |   -1.719 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      13* |       0 |      20 |        0 |      0 |    15 |    +1.5% |   -1.719 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      14* |       0 |      21 |        0 |      0 |    15 |    +1.8% |   -1.718 |      -69.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      15* |       0 |      22 |        0 |      0 |    15 |    +2.0% |   -1.708 |      -69.3 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      16* |       0 |      23 |        0 |      0 |    15 |    +2.0% |   -1.708 |      -69.3 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      17* |       0 |      24 |        0 |      0 |    15 |    +2.3% |   -1.705 |      -69.2 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      18* |       0 |      25 |        0 |      0 |    15 |    +2.5% |   -1.699 |      -69.1 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      19* |       0 |      25 |        0 |      0 |    15 |    +2.5% |   -1.699 |      -69.1 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      20* |       0 |      26 |        0 |      0 |    15 |    +2.7% |   -1.696 |      -68.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      21* |       0 |      28 |        0 |      0 |    15 |    +3.1% |   -1.687 |      -67.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      22* |       0 |      30 |        0 |      0 |    15 |    +3.4% |   -1.337 |      -62.1 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      23* |       0 |      31 |        0 |      0 |    16 |    +3.7% |   -1.191 |      -59.5 |     83 | dpath.a_reg.out\[0\]$_DFFE_PP_/D
+      24* |       0 |      31 |        0 |      0 |    17 |    +3.7% |   -1.168 |      -59.0 |     83 | dpath.a_reg.out\[0\]$_DFFE_PP_/D
+      25* |       0 |      32 |        0 |      0 |    17 |    +3.8% |   -1.141 |      -58.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      26* |       0 |      33 |        0 |      0 |    17 |    +4.0% |   -1.141 |      -58.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      27* |       0 |      34 |        0 |      0 |    17 |    +4.2% |   -1.135 |      -58.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      28* |       0 |      34 |        0 |      0 |    19 |    +4.2% |   -1.134 |      -57.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      29* |       0 |      34 |        0 |      0 |    21 |    +4.2% |   -1.132 |      -57.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      30* |       0 |      34 |        0 |      0 |    22 |    +4.2% |   -1.131 |      -57.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      31* |       0 |      34 |        0 |      0 |    23 |    +4.2% |   -1.130 |      -57.8 |     83 | dpath.a_reg.out\[11\]$_DFFE_PP_/D
+      32* |       0 |      35 |        0 |      0 |    25 |    +4.2% |   -1.140 |      -58.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      33* |       0 |      36 |        0 |      0 |    25 |    +4.4% |   -1.138 |      -57.4 |     83 | dpath.a_reg.out\[15\]$_DFFE_PP_/D
+      34* |       0 |      36 |        0 |      0 |    26 |    +4.4% |   -1.124 |      -57.3 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      35* |       0 |      36 |        0 |      0 |    27 |    +4.4% |   -1.117 |      -57.2 |     83 | dpath.a_reg.out\[15\]$_DFFE_PP_/D
+      36* |       0 |      37 |        0 |      0 |    28 |    +4.6% |   -1.115 |      -57.2 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      37* |       0 |      38 |        0 |      0 |    28 |    +4.9% |   -1.112 |      -57.1 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      38* |       0 |      38 |        0 |      0 |    29 |    +4.9% |   -1.111 |      -57.1 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      39* |       0 |      39 |        0 |      0 |    29 |    +5.1% |   -1.106 |      -57.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      40* |       0 |      39 |        0 |      0 |    29 |    +5.1% |   -1.106 |      -57.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      41* |       0 |      39 |        0 |      0 |    29 |    +5.1% |   -1.106 |      -57.0 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      42* |       0 |      39 |        0 |      0 |    30 |    +5.1% |   -1.106 |      -56.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      43* |       0 |      40 |        0 |      0 |    30 |    +5.1% |   -1.106 |      -56.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      44* |       0 |      41 |        0 |      0 |    30 |    +5.4% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      45* |       0 |      41 |        0 |      0 |    30 |    +5.4% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      46* |       0 |      41 |        0 |      0 |    31 |    +5.4% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      47* |       0 |      42 |        0 |      0 |    31 |    +5.5% |   -1.108 |      -56.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      48* |       0 |      42 |        0 |      0 |    32 |    +5.5% |   -1.108 |      -56.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      49* |       0 |      43 |        0 |      0 |    32 |    +5.7% |   -1.112 |      -56.9 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      50* |       0 |      44 |        0 |      0 |    32 |    +5.9% |   -1.112 |      -57.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      51* |       0 |      45 |        0 |      0 |    32 |    +6.1% |   -1.112 |      -57.3 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      52* |       0 |      41 |        0 |      0 |    30 |    +5.4% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      53* |       0 |      42 |        0 |      0 |    30 |    +5.7% |   -1.118 |      -56.7 |     83 | dpath.a_reg.out\[11\]$_DFFE_PP_/D
+      54* |       0 |      43 |        0 |      0 |    30 |    +5.9% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      55* |       0 |      45 |        0 |      0 |    30 |    +6.2% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      56* |       0 |      48 |        0 |      0 |    31 |    +6.6% |   -1.106 |      -56.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      57* |       0 |      50 |        0 |      0 |    34 |    +6.9% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      58* |       0 |      51 |        0 |      0 |    34 |    +7.3% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      59* |       0 |      51 |        0 |      0 |    35 |    +7.3% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      60* |       0 |      52 |        0 |      0 |    35 |    +7.4% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      61* |       0 |      53 |        0 |      0 |    35 |    +7.5% |   -1.108 |      -56.7 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      62* |       0 |      54 |        0 |      0 |    35 |    +7.7% |   -1.111 |      -56.8 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      63* |       0 |      48 |        0 |      0 |    31 |    +6.6% |   -1.106 |      -56.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      64* |       0 |      49 |        0 |      0 |    31 |    +6.8% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      65* |       0 |      50 |        0 |      0 |    31 |    +6.9% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      66* |       0 |      50 |        0 |      0 |    32 |    +6.9% |   -1.106 |      -56.6 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      67* |       0 |      50 |        0 |      0 |    33 |    +6.9% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      68* |       0 |      51 |        0 |      0 |    33 |    +6.9% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+      69* |       0 |      51 |        0 |      0 |    34 |    +6.9% |   -1.106 |      -56.5 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+    final |       0 |      48 |        0 |      0 |    31 |    +6.6% |   -1.106 |      -56.4 |     83 | dpath.b_reg.out\[0\]$_DFFE_PP_/DE
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 48 instances: 48 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 31 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 0.70s
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 2803 um^2 76% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.odb
+write_sdc -no_timestamp ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.sdc
+Elapsed time: 0:01.28[h:]min:sec. CPU time: user 1.16 sys 0.11 (99%). Peak memory: 112492KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          1        1     0.99      109 8ac855c0f7
+2_1_floorplan          .sdc                                       72ae7311f1
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_2_floorplan_macro macro_place
+Running macro_place.tcl, stage 2_2_floorplan_macro
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+No macros found: Skipping macro_placement
+Design area 2803 um^2 76% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_2_floorplan_macro.odb
+Elapsed time: 0:00.50[h:]min:sec. CPU time: user 0.44 sys 0.05 (98%). Peak memory: 105020KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_2_floorplan_macro    .odb          0        0     0.98      102 8ac855c0f7
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_3_floorplan_tapcell tapcell
+Running tapcell.tcl, stage 2_3_floorplan_tapcell
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_2_floorplan_macro.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO TAP-0005] Inserted 48 tapcells.
+Design area 2863 um^2 78% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_3_floorplan_tapcell.odb
+Elapsed time: 0:00.50[h:]min:sec. CPU time: user 0.44 sys 0.05 (98%). Peak memory: 105356KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          0        0     0.98      102 a19760faa0
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_4_floorplan_pdn pdn
+Running pdn.tcl, stage 2_4_floorplan_pdn
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_3_floorplan_tapcell.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.00s
+check_placement -fixed -verbose
+Design area 2863 um^2 78% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_4_floorplan_pdn.odb
+Elapsed time: 0:00.53[h:]min:sec. CPU time: user 0.47 sys 0.05 (98%). Peak memory: 108832KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          0        1     0.98      106 b00b84b702
+cp ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_4_floorplan_pdn.odb ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.odb
+cp ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_1_floorplan.sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.sdc
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 3_1_place_gp_skip_io global_place_skip_io
+Running global_place_skip_io.tcl, stage 3_1_place_gp_skip_io
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+global_placement -skip_io -density 0.8 -pad_left 0 -pad_right 0
+[INFO GPL-0190] Using 1 of 2 threads for placement: one per core, SMT siblings idle.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0016] Core area:                    3688.538 um^2
+[INFO GPL-0036] Movable instances area:       2802.688 um^2
+[INFO GPL-0037] Total instances area:         2862.746 um^2
+[INFO GPL-0035] Pin density area adjust:       194.590 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               314
+[INFO GPL-0007] Movable instances:                 266
+[INFO GPL-0008] Fixed instances:                    48
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    302
+[INFO GPL-0011] Number of pins:                    969
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 70.095 70.095 ) um
+[INFO GPL-0013] Placement BBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  3688.538 um^2
+[INFO GPL-0017] Fixed instances area:           60.058 um^2
+[INFO GPL-0018] Movable instances area:       2997.278 um^2
+[INFO GPL-0019] Utilization:                    82.604 %
+[INFO GPL-0020] Standard cells area:          2997.278 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 266	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[WARNING GPL-0302] Target density 0.8000 is too low for the available free area.
+Automatically adjusting to uniform density 0.8300.
+[INFO GPL-0023] Placement target density:       0.8300
+[INFO GPL-0024] Movable insts average area:     11.268 um^2
+[INFO GPL-0025] Ideal bin area:                 13.576 um^2
+[INFO GPL-0026] Ideal bin count:                   271
+[INFO GPL-0027] Total bin area:               3688.538 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       3.853 *  3.740 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9683 |  6.010330e+02 |   +0.00% |  7.47e-14 |      
+       10 |   0.9683 |  5.677920e+02 |   -5.53% |  1.22e-13 |      
+       20 |   0.9683 |  5.651960e+02 |   -0.46% |  1.98e-13 |      
+       30 |   0.9683 |  5.654600e+02 |   +0.05% |  3.23e-13 |      
+       40 |   0.9683 |  5.655590e+02 |   +0.02% |  5.26e-13 |      
+       50 |   0.9683 |  5.656790e+02 |   +0.02% |  8.57e-13 |      
+       60 |   0.9683 |  5.659460e+02 |   +0.05% |  1.40e-12 |      
+       70 |   0.9683 |  5.664480e+02 |   +0.09% |  2.27e-12 |      
+       80 |   0.9683 |  5.671960e+02 |   +0.13% |  3.70e-12 |      
+       90 |   0.9683 |  5.686040e+02 |   +0.25% |  6.03e-12 |      
+      100 |   0.9682 |  5.714490e+02 |   +0.50% |  9.83e-12 |      
+      110 |   0.9677 |  5.787000e+02 |   +1.27% |  1.60e-11 |      
+      120 |   0.9596 |  6.038430e+02 |   +4.34% |  2.61e-11 |      
+      130 |   0.9406 |  6.855460e+02 |  +13.53% |  4.25e-11 |      
+      140 |   0.9053 |  9.021610e+02 |  +31.60% |  6.92e-11 |      
+      150 |   0.8870 |  9.956520e+02 |  +10.36% |  1.13e-10 |      
+      160 |   0.8541 |  1.131221e+03 |  +13.62% |  1.84e-10 |      
+      170 |   0.8262 |  1.253578e+03 |  +10.82% |  2.99e-10 |      
+      180 |   0.7923 |  1.427067e+03 |  +13.84% |  4.87e-10 |      
+      190 |   0.7505 |  1.599846e+03 |  +12.11% |  7.93e-10 |      
+      200 |   0.7056 |  1.738059e+03 |   +8.64% |  1.29e-09 |      
+      210 |   0.6625 |  1.903247e+03 |   +9.50% |  2.10e-09 |      
+      220 |   0.6156 |  2.069447e+03 |   +8.73% |  3.43e-09 |      
+      230 |   0.5629 |  2.210730e+03 |   +6.83% |  5.58e-09 |      
+      240 |   0.5099 |  2.366650e+03 |   +7.05% |  9.10e-09 |      
+      250 |   0.4511 |  2.527360e+03 |   +6.79% |  1.48e-08 |      
+      260 |   0.3810 |  2.664857e+03 |   +5.44% |  2.41e-08 |      
+      270 |   0.3365 |  2.779954e+03 |   +4.32% |  3.85e-08 |      
+      280 |   0.2860 |  2.840600e+03 |   +2.18% |  5.68e-08 |      
+      290 |   0.2571 |  2.927421e+03 |   +3.06% |  8.36e-08 |      
+      300 |   0.2174 |  2.962140e+03 |   +1.19% |  1.23e-07 |      
+      310 |   0.2001 |  2.992582e+03 |   +1.03% |  1.81e-07 |      
+      320 |   0.1793 |  3.008434e+03 |   +0.53% |  2.67e-07 |      
+      330 |   0.1516 |  3.034940e+03 |   +0.88% |  3.94e-07 |      
+      340 |   0.1316 |  3.071984e+03 |   +1.22% |  5.80e-07 |      
+      350 |   0.1125 |  3.086913e+03 |   +0.49% |  8.55e-07 |      
+      360 |   0.0980 |  3.110741e+03 |   +0.77% |  1.26e-06 |      
+      360 |   0.0980 |  3.110741e+03 |          |  1.31e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 360
+[INFO GPL-1002] Placed Cell Area             2997.2775
+[INFO GPL-1003] Available Free Area          3628.4800
+[INFO GPL-1004] Minimum Feasible Density        0.8300 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.9178
+[INFO GPL-1008]     - For 80% usage of free space: 1.0326
+[INFO GPL-1014] Final placement area: 2997.28 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 3118.09
+Design area 2863 um^2 78% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_1_place_gp_skip_io.odb
+Elapsed time: 0:00.56[h:]min:sec. CPU time: user 0.50 sys 0.05 (98%). Peak memory: 107240KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_1_place_gp_skip_io   .odb          0        1     0.98      104 e596133869
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 3_2_place_iop io_placement
+Running io_placement.tcl, stage 3_2_place_iop
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_1_place_gp_skip_io.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+place_pins -hor_layers met3 -ver_layers met2
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 244
+[INFO PPL-0002] Number of I/O             54
+[INFO PPL-0003] Number of I/O w/sink      54
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 952.08 um.
+Design area 2863 um^2 78% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_2_place_iop.odb
+Elapsed time: 0:00.37[h:]min:sec. CPU time: user 0.32 sys 0.05 (98%). Peak memory: 106004KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          0        0     1.00      103 128112c29f
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 3_3_place_gp global_place
+Running global_place.tcl, stage 3_3_place_gp
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_2_place_iop.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO RSZ-0026] Removed 0 buffers.
+Perform port buffering...
+[INFO RSZ-0027] Inserted 35 sky130_fd_sc_hd__buf_1 input buffers.
+[INFO RSZ-0028] Inserted 18 sky130_fd_sc_hd__buf_1 output buffers.
+global_placement -density 0.8 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
+[INFO GPL-0190] Using 1 of 2 threads for placement: one per core, SMT siblings idle.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0016] Core area:                    3688.538 um^2
+[INFO GPL-0036] Movable instances area:       3001.629 um^2
+[INFO GPL-0037] Total instances area:         3061.686 um^2
+[INFO GPL-0035] Pin density area adjust:       162.669 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               367
+[INFO GPL-0007] Movable instances:                 319
+[INFO GPL-0008] Fixed instances:                    48
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    355
+[INFO GPL-0011] Number of pins:                   1129
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 70.095 70.095 ) um
+[INFO GPL-0013] Placement BBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  3688.538 um^2
+[INFO GPL-0017] Fixed instances area:           60.058 um^2
+[INFO GPL-0018] Movable instances area:       3164.298 um^2
+[INFO GPL-0019] Utilization:                    87.207 %
+[INFO GPL-0020] Standard cells area:          3164.298 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 319	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000004 HPWL: 6090178
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000008 HPWL: 5105395
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000012 HPWL: 5086278
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000010 HPWL: 5095595
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000009 HPWL: 5086562
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[WARNING GPL-0302] Target density 0.8000 is too low for the available free area.
+Automatically adjusting to uniform density 0.8800.
+[INFO GPL-0023] Placement target density:       0.8800
+[INFO GPL-0024] Movable insts average area:      9.919 um^2
+[INFO GPL-0025] Ideal bin area:                 11.272 um^2
+[INFO GPL-0026] Ideal bin count:                   327
+[INFO GPL-0027] Total bin area:               3688.538 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       3.853 *  3.740 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.8060 |  2.966236e+03 |   +0.00% |  6.05e-14 |      
+       10 |   0.6432 |  3.256607e+03 |   +9.79% |  9.86e-14 |      
+[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false.
+[INFO GPL-0101]    Iter: 14, overflow: 0.635, keep resizer changes at: 1, HPWL: 3260563
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       357
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       316
+       31 |     +0.0% |       0 |        0 |       285
+       62 |     +4.3% |       0 |       14 |       254
+       93 |     +5.7% |       0 |       20 |       223
+      124 |     +7.4% |       0 |       27 |       192
+      155 |     +9.6% |       0 |       36 |       161
+      186 |    +11.9% |       0 |       45 |       130
+      217 |    +13.3% |       0 |       51 |        99
+      248 |    +17.7% |       0 |       69 |        68
+      279 |    +24.1% |       0 |       95 |        37
+      310 |    +24.6% |       0 |       97 |         6
+    final |    +24.6% |       0 |       97 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack -1.1036755e-09
+[INFO GPL-0107] Timing-driven: repair_design delta area: 753.222 um^2 (+23.80%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 97 (+30.41%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 97, deleted: 0
+[INFO GPL-0110] Timing-driven: new target density: 1.0875862
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+       20 |   0.6576 |  3.555251e+03 |   +9.17% |  1.61e-13 |      
+       30 |   0.6740 |  3.554145e+03 |   -0.03% |  2.62e-13 |      
+       40 |   0.6838 |  3.550382e+03 |   -0.11% |  4.26e-13 |      
+       50 |   0.6860 |  3.549771e+03 |   -0.02% |  6.94e-13 |      
+       60 |   0.6855 |  3.548834e+03 |   -0.03% |  1.13e-12 |      
+       70 |   0.6841 |  3.549628e+03 |   +0.02% |  1.84e-12 |      
+       80 |   0.6830 |  3.551261e+03 |   +0.05% |  3.00e-12 |      
+       90 |   0.6830 |  3.552748e+03 |   +0.04% |  4.89e-12 |      
+      100 |   0.6834 |  3.553545e+03 |   +0.02% |  7.96e-12 |      
+      110 |   0.6827 |  3.554701e+03 |   +0.03% |  1.30e-11 |      
+      120 |   0.6810 |  3.557144e+03 |   +0.07% |  2.11e-11 |      
+      130 |   0.6786 |  3.561045e+03 |   +0.11% |  3.44e-11 |      
+      140 |   0.6752 |  3.566928e+03 |   +0.17% |  5.60e-11 |      
+      150 |   0.6703 |  3.576389e+03 |   +0.27% |  9.12e-11 |      
+      160 |   0.6628 |  3.591189e+03 |   +0.41% |  1.49e-10 |      
+      170 |   0.6525 |  3.613381e+03 |   +0.62% |  2.42e-10 |      
+      180 |   0.6387 |  3.644449e+03 |   +0.86% |  3.94e-10 |      
+      190 |   0.6189 |  3.686150e+03 |   +1.14% |  6.42e-10 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 199
+      198 |   0.5981 |  3.725584e+03 |          |           |      
+      200 |   0.5925 |  3.736190e+03 |   +1.36% |  1.05e-09 |      
+      210 |   0.5615 |  3.790314e+03 |   +1.45% |  1.70e-09 |      
+      220 |   0.5283 |  3.848309e+03 |   +1.53% |  2.78e-09 |      
+      230 |   0.4862 |  3.910862e+03 |   +1.63% |  4.52e-09 |      
+      240 |   0.4414 |  3.972324e+03 |   +1.57% |  7.37e-09 |      
+      250 |   0.3904 |  4.039398e+03 |   +1.69% |  1.20e-08 |      
+      260 |   0.3368 |  4.083750e+03 |   +1.10% |  1.93e-08 |      
+      270 |   0.3016 |  4.117571e+03 |   +0.83% |  2.85e-08 |      
+[INFO GPL-0040] Routability pass 1: weighted congestion 1.1520 (target 1.0100), 3 of 83 actionable tiles overflowed (3.6%).
+[INFO GPL-0048] Congestion improved on previous minimum (1e+30); updating minimum.
+[INFO GPL-0086] Inflation +99.935 um^2 (+2.55% of movable), 3.16% of the 30.00% budget spent; target density 1.1072.
+[INFO GPL-0053] Target density 1.1072 exceeds the maximum allowed 0.9900.
+[INFO GPL-0055] Reverting inflation and target density to the pass with the minimum observed routing congestion (1.1520), target density 1.0876.
+[INFO GPL-0089] Routability finished. Reverting to minimal observed routing congestion, could not reach target.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      280 |   0.5759 |  3.766357e+03 |   +0.00% |  1.31e-09 |      
+      290 |   0.5530 |  3.804773e+03 |   +1.02% |  1.93e-09 |      
+      300 |   0.5273 |  3.847834e+03 |   +1.13% |  2.84e-09 |      
+      310 |   0.4922 |  3.900456e+03 |   +1.37% |  4.18e-09 |      
+      320 |   0.4564 |  3.948205e+03 |   +1.22% |  6.16e-09 |      
+      330 |   0.4220 |  3.996581e+03 |   +1.23% |  9.07e-09 |      
+      340 |   0.3760 |  4.046947e+03 |   +1.26% |  1.34e-08 |      
+      350 |   0.3371 |  4.075358e+03 |   +0.70% |  1.97e-08 |      
+      360 |   0.3016 |  4.118708e+03 |   +1.06% |  2.90e-08 |      
+      370 |   0.2788 |  4.175137e+03 |   +1.37% |  4.27e-08 |      
+      380 |   0.2535 |  4.206723e+03 |   +0.76% |  6.29e-08 |      
+      390 |   0.2267 |  4.233566e+03 |   +0.64% |  9.27e-08 |      
+      400 |   0.1986 |  4.269141e+03 |   +0.84% |  1.37e-07 |      
+[INFO GPL-0100] Timing-driven iteration 2/2, virtual: false.
+[INFO GPL-0101]    Iter: 403, overflow: 0.194, keep resizer changes at: 1, HPWL: 4277690
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       454
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       316
+       31 |     +0.0% |       0 |        0 |       285
+       62 |     -0.1% |      14 |       12 |       254
+       93 |     -0.1% |      20 |       18 |       223
+      124 |     +0.1% |      27 |       26 |       192
+      155 |     +0.3% |      36 |       36 |       161
+      186 |     +0.5% |      45 |       46 |       130
+      217 |     +0.9% |      51 |       54 |        99
+      248 |     +0.7% |      69 |       71 |        68
+      279 |     +0.7% |      95 |       97 |        37
+      310 |     +0.9% |      97 |      100 |         6
+    final |     +0.9% |      97 |      100 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack -1.1194692e-09
+[INFO GPL-0107] Timing-driven: repair_design delta area: 35.034 um^2 (+0.89%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 3 (+0.72%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 100, deleted: 97
+[INFO GPL-0110] Timing-driven: new target density: 1.0971785
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      410 |   0.1868 |  4.333662e+03 |   +1.51% |  2.01e-07 |      
+      420 |   0.1569 |  4.363243e+03 |   +0.68% |  2.96e-07 |      
+      430 |   0.1342 |  4.387277e+03 |   +0.55% |  4.36e-07 |      
+      440 |   0.1115 |  4.411196e+03 |   +0.55% |  6.43e-07 |      
+      446 |   0.0997 |  4.425011e+03 |          |  8.43e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 446
+[INFO GPL-1017] Routability mode iteration count: 161
+[INFO GPL-1005] Routability final weighted congestion: 0.9813
+[INFO GPL-1002] Placed Cell Area             3952.5541
+[INFO GPL-1003] Available Free Area          3628.4800
+[INFO GPL-1004] Minimum Feasible Density        0.8800 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 1.2103
+[INFO GPL-1008]     - For 80% usage of free space: 1.3616
+[INFO GPL-1011] Original area (um^2): 3164.30
+[INFO GPL-1012] Total routability artificial inflation: 0.00 (+0.00%)
+[INFO GPL-1013] Total timing-driven delta area: 788.26 (+24.91%)
+[INFO GPL-1014] Final placement area: 3952.55 (+24.91%)
+[INFO GPL-1018] Final HPWL (um): 4429.39
+estimate_parasitics -placement
+Report metrics stage 3, global place...
+
+==========================================================================
+global place report_design_area
+--------------------------------------------------------------------------
+Design area 3850 um^2 104% utilization.
+write_db ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_3_place_gp.odb
+Elapsed time: 0:01.43[h:]min:sec. CPU time: user 1.24 sys 0.18 (98%). Peak memory: 337716KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_3_place_gp           .odb          1        1     0.99      329 c7bbf18103
+/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/flow.sh 3_4_place_resized resize
+Running resize.tcl, stage 3_4_place_resized
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_3_place_gp.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/gcd/u60_ar1.0_m4_d0.8/2_floorplan.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+estimate_parasitics -placement
+[INFO GPL-0098] Initialize gpl and estimate target density.
+[WARNING GPL-0186] Binary search didn't converge after 20 iterations. The best density found was 1, with an overflow of 0.15649.
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 66 violating endpoints
+[INFO RSZ-0154] Identified 1 critical arithmetic instances
+[INFO RSZ-0160] 0 arithmetic instances have swapped to improve 'setup' target
+global_placement -incremental -density 1.0000001192092896
+[INFO GPL-0190] Using 1 of 2 threads for placement: one per core, SMT siblings idle.
+[INFO GPL-0083] Execute incremental mode global placement.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0016] Core area:                    3688.538 um^2
+[INFO GPL-0036] Movable instances area:       3789.885 um^2
+[INFO GPL-0037] Total instances area:         3849.942 um^2
+[INFO GPL-0035] Pin density area adjust:       220.764 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               467
+[INFO GPL-0007] Movable instances:                 419
+[INFO GPL-0008] Fixed instances:                    48
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    455
+[INFO GPL-0011] Number of pins:                   1329
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 70.095 70.095 ) um
+[INFO GPL-0013] Placement BBox: (  4.140  5.440 ) ( 65.780 65.280 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  3688.538 um^2
+[INFO GPL-0017] Fixed instances area:           60.058 um^2
+[INFO GPL-0018] Movable instances area:       4010.649 um^2
+[INFO GPL-0019] Utilization:                   110.532 %
+[INFO GPL-0020] Standard cells area:          4010.649 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[ERROR GPL-0301] Utilization 110.532 % exceeds 100%.
+GPL-0301
+    while executing
+"gpl::replace_incremental_place_cmd [array get keys] [array get flags]"
+    (procedure "global_placement" line 19)
+    invoked from within
+"global_placement -incremental -density 1.0000001192092896"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel 1 [list $cmd {*}$args]"
+    (procedure "log_cmd" line 13)
+    invoked from within
+"log_cmd global_placement -incremental -density $density"
+    invoked from within
+"if { [env_var_equals SWAP_ARITH_OPERATORS 1] } {
+  # Enable sanity checker until replace_arith_modules becomes stable
+  set_debug_level ODB replace_de..."
+    (file "/home/ubuntu/OpenROAD-flow-scripts/flow/scripts/resize.tcl" line 18)
+Elapsed time: 0:00.98[h:]min:sec. CPU time: user 0.84 sys 0.13 (99%). Peak memory: 225032KB.
+make[1]: *** [Makefile:522: do-3_4_place_resized] Error 1
+make: *** [Makefile:522: results/sky130hd/gcd/u60_ar1.0_m4_d0.8/3_4_place_resized.odb] Error 2
+make: Leaving directory '/home/ubuntu/OpenROAD-flow-scripts/flow'

@@ -1,0 +1,127 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/riscv32i/u70_ar2.0_m4_d0.8/3_place.odb
+read_sdc ./results/sky130hd/riscv32i/u70_ar2.0_m4_d0.8/3_place.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1056 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1056.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 17 and max clustering diameter of 79.
+[INFO CTS-0019]  Total number of sinks after clustering: 77.
+[INFO CTS-0024]  Normalized sink region: [(0.376127, 1.4239), (14.7867, 30.6682)].
+[INFO CTS-0025]     Width:  14.4105.
+[INFO CTS-0026]     Height: 29.2443.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 39
+    Sub-region size: 14.4105 X 14.6222
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 20
+    Sub-region size: 7.2053 X 14.6222
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 7.2053 X 7.3111
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 77.
+[INFO CTS-0018]     Created 86 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 86 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 7:2, 8:1, 9:3, 10:5, 11:4, 12:12, 13:15, 14:15, 15:12, 16:11, 17:5..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1129
+[INFO CTS-0100]  Leaf buffers 77
+[INFO CTS-0101]  Average sink wire length 519.35 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 73
+[INFO CTS-0500] Runtime: 1.00s
+estimate_parasitics -placement
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 22936 moves: displacement total 23985.1 u, max 50.1 u; HPWL 181577.4 -> 206477.6 u (+13.7 %).
+[INFO DPL-0500] Runtime: 5.28s
+Took 5 seconds: detailed_placement -quiet
+estimate_parasitics -placement
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -verbose
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.451 |      -31.1 |    173 | aluout[0]
+       1* |       0 |      34 |        3 |      0 |     0 |    +0.3% |   -0.375 |       -5.6 |     71 | aluout[28]
+       2* |       0 |      53 |        5 |      0 |     0 |    +0.4% |   -0.316 |       -1.4 |     61 | aluout[28]
+       3* |       0 |      60 |        6 |      0 |     0 |    +0.5% |   -0.296 |       -0.8 |      4 | aluout[28]
+       4* |       0 |      63 |       10 |      0 |     0 |    +0.6% |   -0.241 |       -2.2 |     36 | aluout[28]
+       5* |       0 |      66 |       12 |      0 |     0 |    +0.6% |   -0.228 |       -1.0 |     35 | aluout[28]
+       6* |       0 |      67 |       12 |      0 |     0 |    +0.6% |   -0.224 |       -1.0 |     35 | aluout[28]
+       7* |       0 |      67 |       12 |      0 |     0 |    +0.6% |   -0.224 |       -1.0 |     35 | aluout[28]
+       8* |       0 |      67 |       12 |      0 |     1 |    +0.6% |   -0.224 |       -0.5 |      3 | aluout[28]
+       9* |       0 |      68 |       12 |      0 |     2 |    +0.6% |   -0.210 |       -0.5 |      4 | aluout[28]
+      10* |       0 |      68 |       12 |      0 |     2 |    +0.6% |   -0.210 |       -0.5 |      4 | aluout[28]
+      11* |       0 |      68 |       12 |      0 |     3 |    +0.6% |   -0.186 |       -0.4 |      3 | aluout[28]
+      12* |       0 |      70 |       12 |      0 |     3 |    +0.6% |   -0.183 |       -0.4 |      3 | aluout[28]
+      13* |       0 |      72 |       14 |      0 |     3 |    +0.6% |   -0.150 |       -0.4 |      3 | aluout[28]
+      14* |       0 |      72 |       14 |      0 |     3 |    +0.6% |   -0.150 |       -0.4 |      3 | aluout[28]
+      15* |       0 |      72 |       15 |      0 |     3 |    +0.6% |   -0.149 |       -0.4 |      3 | aluout[28]
+      16* |       0 |      72 |       15 |      0 |     5 |    +0.6% |   -0.128 |       -0.3 |      3 | aluout[28]
+      17* |       0 |      74 |       15 |      0 |     6 |    +0.7% |   -0.090 |       -0.2 |      2 | aluout[28]
+      18* |       0 |      75 |       15 |      0 |     6 |    +0.7% |   -0.081 |       -0.2 |      2 | aluout[28]
+      19* |       0 |      78 |       15 |      0 |     6 |    +0.7% |   -0.081 |       -0.2 |      2 | aluout[28]
+      20* |       0 |      78 |       17 |      0 |     6 |    +0.7% |   -0.079 |       -0.2 |      2 | aluout[28]
+      21* |       0 |      78 |       17 |      0 |     6 |    +0.7% |   -0.079 |       -0.2 |      2 | aluout[28]
+      22* |       0 |      78 |       17 |      0 |     7 |    +0.7% |   -0.071 |       -0.1 |      2 | aluout[28]
+      23* |       0 |      78 |       17 |      0 |     8 |    +0.7% |   -0.087 |       -0.2 |      2 | aluout[28]
+      24* |       0 |      78 |       17 |      0 |     7 |    +0.7% |   -0.071 |       -0.1 |      2 | aluout[28]
+      25* |       0 |      78 |       17 |      0 |     7 |    +0.7% |   -0.071 |       -0.1 |      2 | aluout[28]
+    final |       0 |      78 |       17 |      0 |     7 |    +0.7% |   -0.071 |       -0.1 |      2 | aluout[28]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 17 buffers.
+[INFO RSZ-0051] Resized 78 instances: 75 up, 0 up match, 3 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 7 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 2.55s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.02s
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:08.15[h:]min:sec. CPU time: user 8.04 sys 0.10 (99%). Peak memory: 120984KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 10289 moves: displacement total 10789.0 u, max 39.1 u; HPWL 206550.0 -> 214941.3 u (+4.1 %).
+[INFO DPL-0500] Runtime: 3.99s
+check_placement -placeable -verbose
+estimate_parasitics -placement
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 70894 um^2 79% utilization.
+write_db ./results/sky130hd/riscv32i/u70_ar2.0_m4_d0.8/4_1_cts.odb
+write_sdc -no_timestamp ./results/sky130hd/riscv32i/u70_ar2.0_m4_d0.8/4_cts.sdc
+Elapsed time: 0:27.69[h:]min:sec. CPU time: user 27.33 sys 0.33 (99%). Peak memory: 285144KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          8        8     1.00      118 645fdcad24
