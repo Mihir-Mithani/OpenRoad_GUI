@@ -1,0 +1,248 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/jpeg/u30_ar0.5_m6_d0.55/3_place.odb
+read_sdc ./results/sky130hd/jpeg/u30_ar0.5_m6_d0.55/3_place.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 4384 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 4384.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 15 and max clustering diameter of 133.
+[INFO CTS-0019]  Total number of sinks after clustering: 430.
+[INFO CTS-0024]  Normalized sink region: [(10.3093, 1.33627), (115.974, 58.2811)].
+[INFO CTS-0025]     Width:  105.6643.
+[INFO CTS-0026]     Height: 56.9448.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 215
+    Sub-region size: 52.8322 X 56.9448
+[INFO CTS-0034]     Segment length (rounded): 26.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 108
+    Sub-region size: 52.8322 X 28.4724
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 54
+    Sub-region size: 26.4161 X 28.4724
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 27
+    Sub-region size: 26.4161 X 14.2362
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 14
+    Sub-region size: 13.2080 X 14.2362
+[INFO CTS-0034]     Segment length (rounded): 6.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 430.
+[INFO CTS-0018]     Created 473 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 5.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 5.
+[INFO CTS-0015]     Created 473 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:3, 5:9, 6:13, 7:22, 8:27, 9:58, 10:114, 11:82, 12:72, 13:35, 14:15, 15:4, 16:1, 17:2, 19:1, 20:1, 21:1, 23:2..
+[INFO CTS-0017]     Max level of the clock tree: 5.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 4785
+[INFO CTS-0100]  Leaf buffers 430
+[INFO CTS-0101]  Average sink wire length 1987.69 um
+[INFO CTS-0102]  Path depth 4 - 5
+[INFO CTS-0207]  Dummy loads inserted 401
+[INFO CTS-0500] Runtime: 2.19s
+estimate_parasitics -placement
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 15502 moves: displacement total 51124.9 u, max 21.9 u; HPWL 1103202.8 -> 1133004.1 u (+2.7 %).
+[INFO DPL-0500] Runtime: 0.39s
+estimate_parasitics -placement
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -verbose
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.728 |     -142.5 |    413 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+       1* |       0 |     409 |        5 |      0 |     0 |    +0.3% |   -0.683 |     -103.8 |    378 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+       2* |       0 |     705 |        8 |      0 |     0 |    +0.5% |   -0.627 |      -88.7 |    353 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+       3* |       0 |     938 |       18 |      0 |     0 |    +0.8% |   -0.590 |      -83.4 |    347 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+       4* |       0 |    1079 |       21 |      0 |     0 |    +0.9% |   -0.593 |      -78.8 |    341 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+       5* |       0 |    1189 |       24 |      0 |     0 |    +1.0% |   -0.594 |      -76.5 |    338 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+       6* |       0 |    1253 |       28 |      0 |     0 |    +1.1% |   -0.596 |      -74.1 |    332 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+       7* |       0 |    1303 |       28 |      0 |     0 |    +1.2% |   -0.596 |      -73.2 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+       8* |       0 |    1303 |       28 |      0 |     0 |    +1.2% |   -0.596 |      -73.2 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+       9* |       0 |    1303 |       28 |      0 |     0 |    +1.2% |   -0.596 |      -73.2 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      10* |       0 |    1320 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      11* |       0 |    1320 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      12* |       0 |    1320 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      13* |       0 |    1320 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      14* |       0 |    1320 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      15* |       0 |    1321 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      16* |       0 |    1322 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      17* |       0 |    1322 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      18* |       0 |    1322 |       28 |      0 |     0 |    +1.2% |   -0.577 |      -72.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      19* |       0 |    1326 |       29 |      0 |     0 |    +1.2% |   -0.577 |      -72.4 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      20* |       0 |    1346 |       31 |      0 |     0 |    +1.2% |   -0.577 |      -72.2 |    331 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      21* |       0 |    1361 |       33 |      0 |     0 |    +1.2% |   -0.577 |      -71.9 |    330 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      22* |       0 |    1361 |       33 |      0 |     0 |    +1.2% |   -0.577 |      -71.9 |    330 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      23* |       0 |    1386 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.8 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      24* |       0 |    1395 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      25* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      26* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      27* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      28* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      29* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      30* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      31* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      32* |       0 |    1397 |       34 |      0 |     0 |    +1.3% |   -0.577 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      33* |       0 |    1397 |       35 |      0 |     0 |    +1.3% |   -0.576 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      34* |       0 |    1397 |       35 |      0 |     2 |    +1.3% |   -0.576 |      -71.6 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      35* |       0 |    1399 |       35 |      0 |     3 |    +1.3% |   -0.576 |      -71.6 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      36* |       0 |    1400 |       36 |      0 |     3 |    +1.3% |   -0.574 |      -71.6 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      37* |       0 |    1401 |       36 |      0 |     3 |    +1.3% |   -0.574 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      38* |       0 |    1402 |       36 |      0 |     3 |    +1.3% |   -0.574 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      39* |       0 |    1403 |       36 |      0 |     3 |    +1.3% |   -0.574 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      40* |       0 |    1407 |       36 |      0 |     3 |    +1.3% |   -0.568 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      41* |       0 |    1409 |       37 |      0 |     3 |    +1.3% |   -0.568 |      -71.6 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      42* |       0 |    1410 |       37 |      0 |     3 |    +1.3% |   -0.568 |      -71.6 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      43* |       0 |    1411 |       37 |      0 |     3 |    +1.3% |   -0.568 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      44* |       0 |    1411 |       38 |      0 |     3 |    +1.3% |   -0.568 |      -71.7 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      45* |       0 |    1411 |       40 |      0 |     3 |    +1.3% |   -0.568 |      -72.3 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      46* |       0 |    1411 |       41 |      0 |     3 |    +1.3% |   -0.568 |      -72.9 |    331 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      47* |       0 |    1407 |       36 |      0 |     3 |    +1.3% |   -0.568 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      48* |       0 |    1407 |       37 |      0 |     3 |    +1.3% |   -0.568 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      49* |       0 |    1407 |       39 |      0 |     3 |    +1.3% |   -0.567 |      -71.5 |    329 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      50* |       0 |    1407 |       42 |      0 |     3 |    +1.3% |   -0.567 |      -71.6 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      51* |       0 |    1408 |       42 |      0 |     3 |    +1.3% |   -0.558 |      -71.6 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      52* |       0 |    1409 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.6 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      53* |       0 |    1410 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.7 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      54* |       0 |    1411 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.7 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      55* |       0 |    1412 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.3 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      56* |       0 |    1413 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.2 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      57* |       0 |    1414 |       42 |      0 |     3 |    +1.3% |   -0.574 |      -71.3 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      58* |       0 |    1408 |       42 |      0 |     3 |    +1.3% |   -0.558 |      -71.6 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      59* |       0 |    1409 |       42 |      0 |     3 |    +1.3% |   -0.558 |      -71.5 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      60* |       0 |    1409 |       44 |      0 |     3 |    +1.3% |   -0.555 |      -71.4 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      61* |       0 |    1410 |       45 |      0 |     4 |    +1.3% |   -0.555 |      -72.0 |    331 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      62* |       0 |    1411 |       45 |      0 |     4 |    +1.3% |   -0.555 |      -72.0 |    331 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      63* |       0 |    1411 |       46 |      0 |     4 |    +1.3% |   -0.555 |      -72.0 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      64* |       0 |    1412 |       46 |      0 |     4 |    +1.3% |   -0.555 |      -72.2 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      65* |       1 |    1412 |       46 |      0 |     4 |    +1.3% |   -0.555 |      -72.1 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      66* |       1 |    1413 |       46 |      0 |     4 |    +1.3% |   -0.555 |      -72.1 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      67* |       0 |    1409 |       44 |      0 |     3 |    +1.3% |   -0.555 |      -71.4 |    330 | fdct_zigzag.dct_mod.dct_block_6.dct_unit_4.macu.mult_res\[18\]$_DFFE_PP_/D
+      68* |       0 |    1410 |       44 |      0 |     3 |    +1.3% |   -0.555 |      -71.2 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      69* |       0 |    1410 |       45 |      0 |     3 |    +1.3% |   -0.555 |      -71.2 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      70* |       0 |    1410 |       45 |      0 |     6 |    +1.3% |   -0.555 |      -70.9 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      71* |       0 |    1411 |       46 |      0 |    12 |    +1.3% |   -0.553 |      -70.5 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      72* |       0 |    1412 |       48 |      0 |    13 |    +1.3% |   -0.553 |      -71.4 |    331 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      73* |       1 |    1412 |       48 |      0 |    13 |    +1.3% |   -0.553 |      -71.1 |    331 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      74* |       1 |    1413 |       48 |      0 |    13 |    +1.3% |   -0.553 |      -70.6 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      75* |       1 |    1414 |       48 |      0 |    13 |    +1.3% |   -0.553 |      -70.6 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      76* |       1 |    1415 |       48 |      0 |    13 |    +1.3% |   -0.553 |      -70.5 |    330 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      77* |       1 |    1416 |       48 |      0 |    14 |    +1.3% |   -0.551 |      -70.5 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      78* |       1 |    1416 |       48 |      0 |    15 |    +1.3% |   -0.551 |      -70.5 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      79* |       1 |    1418 |       50 |      0 |    17 |    +1.3% |   -0.551 |      -70.4 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      80* |       1 |    1422 |       50 |      0 |    27 |    +1.3% |   -0.551 |      -69.5 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      81* |       1 |    1425 |       50 |      0 |    30 |    +1.3% |   -0.551 |      -69.2 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      82* |       1 |    1430 |       51 |      0 |    35 |    +1.3% |   -0.543 |      -71.8 |    334 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      83* |       1 |    1431 |       51 |      0 |    35 |    +1.3% |   -0.548 |      -71.8 |    334 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      84* |       1 |    1432 |       51 |      0 |    35 |    +1.3% |   -0.551 |      -71.8 |    334 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      85* |       1 |    1432 |       52 |      0 |    35 |    +1.3% |   -0.547 |      -71.8 |    334 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      86* |       1 |    1433 |       52 |      0 |    35 |    +1.3% |   -0.542 |      -71.8 |    334 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+      87* |       1 |    1433 |       52 |      0 |    36 |    +1.3% |   -0.539 |      -71.7 |    334 | fdct_zigzag.dct_mod.dct_block_7.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      88* |       1 |    1425 |       50 |      0 |    30 |    +1.3% |   -0.551 |      -69.2 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      89* |       1 |    1426 |       50 |      0 |    30 |    +1.3% |   -0.567 |      -69.2 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      90* |       1 |    1427 |       50 |      0 |    30 |    +1.3% |   -0.565 |      -69.2 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      91* |       1 |    1428 |       50 |      0 |    30 |    +1.3% |   -0.565 |      -69.3 |    328 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      92* |       1 |    1428 |       50 |      0 |    31 |    +1.3% |   -0.543 |      -69.3 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      93* |       1 |    1429 |       50 |      0 |    32 |    +1.3% |   -0.543 |      -69.2 |    328 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      94* |       1 |    1432 |       50 |      0 |    32 |    +1.3% |   -0.543 |      -68.8 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      95* |       1 |    1435 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.7 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      96* |       1 |    1440 |       51 |      0 |    36 |    +1.3% |   -0.542 |      -68.6 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      97* |       1 |    1441 |       51 |      0 |    36 |    +1.3% |   -0.542 |      -68.6 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+      98* |       1 |    1441 |       51 |      0 |    37 |    +1.3% |   -0.562 |      -68.7 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+      99* |       1 |    1441 |       51 |      0 |    38 |    +1.3% |   -0.562 |      -68.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     100* |       1 |    1442 |       51 |      0 |    38 |    +1.3% |   -0.562 |      -68.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     101* |       1 |    1442 |       51 |      0 |    39 |    +1.3% |   -0.562 |      -68.5 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     102* |       1 |    1435 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.7 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     103* |       1 |    1436 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.7 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     104* |       1 |    1437 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.9 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     105* |       1 |    1438 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.8 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     106* |       1 |    1439 |       50 |      0 |    35 |    +1.3% |   -0.542 |      -68.6 |    327 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     107* |       1 |    1440 |       50 |      0 |    36 |    +1.3% |   -0.542 |      -68.6 |    327 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     108* |       1 |    1441 |       50 |      0 |    37 |    +1.3% |   -0.542 |      -68.6 |    327 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     109* |       1 |    1444 |       50 |      0 |    41 |    +1.3% |   -0.542 |      -68.1 |    327 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     110* |       1 |    1453 |       50 |      0 |    48 |    +1.3% |   -0.539 |      -67.9 |    326 | fdct_zigzag.dct_mod.dct_block_7.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     111* |       1 |    1461 |       50 |      0 |    52 |    +1.3% |   -0.539 |      -67.7 |    326 | fdct_zigzag.dct_mod.dct_block_7.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     112* |       1 |    1476 |       52 |      0 |    58 |    +1.3% |   -0.536 |      -67.6 |    324 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     113* |       1 |    1494 |       52 |      0 |    62 |    +1.3% |   -0.533 |      -67.6 |    325 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     114* |       1 |    1504 |       52 |      0 |    65 |    +1.3% |   -0.533 |      -67.3 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     115* |       1 |    1508 |       54 |      0 |    69 |    +1.3% |   -0.526 |      -70.3 |    330 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     116* |       1 |    1509 |       54 |      0 |    69 |    +1.3% |   -0.524 |      -70.3 |    330 | fdct_zigzag.dct_mod.dct_block_0.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     117* |       1 |    1510 |       54 |      0 |    69 |    +1.3% |   -0.524 |      -70.1 |    329 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     118* |       1 |    1511 |       54 |      0 |    69 |    +1.3% |   -0.520 |      -69.9 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     119* |       1 |    1512 |       54 |      0 |    69 |    +1.3% |   -0.525 |      -70.0 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     120* |       1 |    1513 |       54 |      0 |    69 |    +1.3% |   -0.528 |      -70.0 |    327 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     121* |       1 |    1504 |       52 |      0 |    65 |    +1.3% |   -0.533 |      -67.3 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     122* |       1 |    1504 |       53 |      0 |    65 |    +1.3% |   -0.531 |      -70.8 |    334 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     123* |       1 |    1505 |       53 |      0 |    65 |    +1.3% |   -0.542 |      -70.7 |    334 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     124* |       1 |    1506 |       53 |      0 |    65 |    +1.3% |   -0.547 |      -70.8 |    334 | fdct_zigzag.dct_mod.dct_block_5.dct_unit_3.macu.mult_res\[18\]$_DFFE_PP_/D
+     125* |       1 |    1506 |       53 |      0 |    66 |    +1.3% |   -0.521 |      -70.7 |    334 | fdct_zigzag.dct_mod.dct_block_7.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     126* |       1 |    1506 |       54 |      0 |    66 |    +1.3% |   -0.520 |      -70.6 |    334 | fdct_zigzag.dct_mod.dct_block_3.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     127* |       1 |    1507 |       54 |      0 |    66 |    +1.3% |   -0.514 |      -70.6 |    334 | fdct_zigzag.dct_mod.dct_block_7.dct_unit_6.macu.mult_res\[18\]$_DFFE_PP_/D
+     128* |       1 |    1504 |       52 |      0 |    65 |    +1.3% |   -0.533 |      -67.3 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     129* |       1 |    1504 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     130* |       1 |    1505 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     131* |       1 |    1506 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     132* |       1 |    1507 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     133* |       1 |    1508 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     134* |       1 |    1509 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.3 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+     135* |       1 |    1509 |       52 |      0 |    67 |    +1.3% |   -0.533 |      -67.3 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+    final |       1 |    1504 |       52 |      0 |    66 |    +1.3% |   -0.533 |      -67.1 |    323 | fdct_zigzag.dct_mod.dct_block_2.dct_unit_0.macu.mult_res\[18\]$_DFFE_PP_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 1 buffers.
+[INFO RSZ-0045] Inserted 52 buffers, 18 to split loads.
+[INFO RSZ-0051] Resized 1504 instances: 1465 up, 0 up match, 39 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 66 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 29.24s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.04s
+Took 29 seconds: repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -verbose
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:05.72[h:]min:sec. CPU time: user 6.09 sys 0.11 (108%). Peak memory: 240488KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 10403 moves: displacement total 1517.6 u, max 12.3 u; HPWL 1140375.1 -> 1141927.3 u (+0.1 %).
+[INFO DPL-0500] Runtime: 0.37s
+check_placement -placeable -verbose
+estimate_parasitics -placement
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 460641 um^2 36% utilization.
+write_db ./results/sky130hd/jpeg/u30_ar0.5_m6_d0.55/4_1_cts.odb
+write_sdc -no_timestamp ./results/sky130hd/jpeg/u30_ar0.5_m6_d0.55/4_cts.sdc
+Elapsed time: 0:50.23[h:]min:sec. CPU time: user 67.99 sys 1.08 (137%). Peak memory: 522264KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          5        6     1.08      234 26040b2312

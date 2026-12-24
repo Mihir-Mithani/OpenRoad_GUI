@@ -1,0 +1,247 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/riscv32i/u20_ar0.5_m6_d0.55/3_place.odb
+read_sdc ./results/sky130hd/riscv32i/u20_ar0.5_m6_d0.55/3_place.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1056 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1056.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 12 and max clustering diameter of 93.
+[INFO CTS-0019]  Total number of sinks after clustering: 111.
+[INFO CTS-0024]  Normalized sink region: [(16.8403, 1.24586), (49.8047, 28.7374)].
+[INFO CTS-0025]     Width:  32.9644.
+[INFO CTS-0026]     Height: 27.4915.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 56
+    Sub-region size: 16.4822 X 27.4915
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 28
+    Sub-region size: 16.4822 X 13.7457
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 14
+    Sub-region size: 8.2411 X 13.7457
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 111.
+[INFO CTS-0018]     Created 120 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 120 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:1, 5:1, 6:5, 7:5, 8:12, 9:16, 10:47, 11:20, 12:6, 13:2, 16:1, 17:3..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1160
+[INFO CTS-0100]  Leaf buffers 111
+[INFO CTS-0101]  Average sink wire length 596.82 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 104
+[INFO CTS-0500] Runtime: 0.68s
+estimate_parasitics -placement
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 2796 moves: displacement total 5366.9 u, max 16.5 u; HPWL 219590.1 -> 222495.6 u (+1.3 %).
+[INFO DPL-0500] Runtime: 0.05s
+estimate_parasitics -placement
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -verbose
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.058 |     -171.7 |    540 | aluout[0]
+       1* |       0 |      66 |        6 |      0 |     0 |    +0.5% |   -0.789 |      -65.1 |    366 | aluout[0]
+       2* |       0 |     112 |        7 |      0 |     0 |    +0.8% |   -0.731 |      -21.7 |    140 | aluout[0]
+       3* |       0 |     136 |       10 |      0 |     0 |    +1.0% |   -0.685 |      -19.8 |     86 | aluout[0]
+       4* |       0 |     153 |       14 |      0 |     0 |    +1.2% |   -0.665 |      -17.6 |     71 | aluout[0]
+       5* |       0 |     167 |       17 |      0 |     0 |    +1.3% |   -0.654 |      -16.1 |     67 | aluout[0]
+       6* |       0 |     176 |       17 |      0 |     0 |    +1.4% |   -0.648 |      -15.4 |     46 | aluout[0]
+       7* |       0 |     176 |       17 |      0 |     0 |    +1.4% |   -0.648 |      -15.4 |     46 | aluout[0]
+       8* |       0 |     180 |       17 |      0 |     0 |    +1.4% |   -0.648 |      -15.3 |     46 | aluout[0]
+       9* |       0 |     188 |       17 |      0 |     0 |    +1.4% |   -0.649 |      -15.3 |     46 | aluout[0]
+      10* |       0 |     191 |       19 |      0 |     0 |    +1.5% |   -0.649 |      -15.3 |     47 | aluout[0]
+      11* |       0 |     195 |       19 |      0 |     0 |    +1.5% |   -0.649 |      -15.1 |     46 | aluout[0]
+      12* |       0 |     195 |       19 |      0 |     0 |    +1.5% |   -0.649 |      -15.1 |     46 | aluout[0]
+      13* |       0 |     195 |       19 |      0 |     1 |    +1.5% |   -0.621 |      -14.1 |     46 | aluout[0]
+      14* |       0 |     196 |       19 |      0 |     2 |    +1.5% |   -0.621 |      -14.1 |     46 | aluout[0]
+      15* |       0 |     196 |       19 |      0 |     2 |    +1.5% |   -0.621 |      -14.1 |     46 | aluout[0]
+      16* |       0 |     197 |       19 |      0 |     2 |    +1.5% |   -0.610 |      -13.6 |     46 | aluout[0]
+      17* |       0 |     198 |       19 |      0 |     3 |    +1.5% |   -0.599 |      -13.2 |     46 | aluout[0]
+      18* |       0 |     198 |       19 |      0 |     3 |    +1.5% |   -0.599 |      -13.2 |     46 | aluout[0]
+      19* |       0 |     198 |       19 |      0 |     3 |    +1.5% |   -0.599 |      -13.2 |     46 | aluout[0]
+      20* |       0 |     199 |       19 |      0 |     3 |    +1.5% |   -0.590 |      -12.9 |     46 | aluout[0]
+      21* |       0 |     199 |       19 |      0 |     3 |    +1.5% |   -0.590 |      -12.9 |     46 | aluout[0]
+      22* |       0 |     199 |       19 |      0 |     4 |    +1.5% |   -0.575 |      -12.4 |     46 | aluout[0]
+      23* |       0 |     199 |       20 |      0 |     5 |    +1.5% |   -0.559 |      -11.9 |     45 | aluout[0]
+      24* |       0 |     201 |       21 |      0 |     6 |    +1.5% |   -0.551 |      -11.6 |     45 | aluout[0]
+      25* |       0 |     201 |       21 |      0 |     6 |    +1.5% |   -0.551 |      -11.6 |     45 | aluout[0]
+      26* |       0 |     201 |       21 |      0 |     6 |    +1.5% |   -0.551 |      -11.6 |     45 | aluout[0]
+      27* |       0 |     202 |       21 |      0 |     6 |    +1.5% |   -0.541 |      -11.3 |     46 | aluout[0]
+      28* |       0 |     202 |       21 |      0 |     6 |    +1.5% |   -0.541 |      -11.3 |     46 | aluout[0]
+      29* |       0 |     202 |       21 |      0 |     6 |    +1.5% |   -0.541 |      -11.3 |     46 | aluout[0]
+      30* |       0 |     202 |       21 |      0 |     6 |    +1.5% |   -0.541 |      -11.3 |     46 | aluout[0]
+      31* |       0 |     202 |       22 |      0 |     6 |    +1.5% |   -0.539 |      -11.2 |     46 | aluout[0]
+      32* |       0 |     202 |       22 |      0 |     6 |    +1.5% |   -0.539 |      -11.2 |     46 | aluout[0]
+      33* |       0 |     202 |       22 |      0 |     6 |    +1.5% |   -0.539 |      -11.2 |     46 | aluout[0]
+      34* |       1 |     202 |       22 |      0 |     6 |    +1.5% |   -0.539 |       -8.0 |     46 | aluout[0]
+      35* |       1 |     203 |       22 |      0 |     7 |    +1.5% |   -0.528 |       -7.6 |     46 | aluout[0]
+      36* |       1 |     204 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.5 |     46 | aluout[0]
+      37* |       2 |     204 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.5 |     46 | aluout[0]
+      38* |       3 |     204 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.4 |     46 | aluout[0]
+      39* |       4 |     204 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.8 |     46 | aluout[0]
+      40* |       5 |     204 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.6 |     46 | aluout[0]
+      41* |       5 |     205 |       22 |      0 |     8 |    +1.5% |   -0.528 |       -7.0 |     44 | aluout[0]
+      42* |       1 |     203 |       22 |      0 |     7 |    +1.5% |   -0.528 |       -7.6 |     46 | aluout[0]
+      43* |       1 |     204 |       22 |      0 |     7 |    +1.5% |   -0.527 |       -7.5 |     46 | aluout[0]
+      44* |       1 |     205 |       23 |      0 |     7 |    +1.5% |   -0.527 |       -7.5 |     46 | aluout[0]
+      45* |       1 |     209 |       23 |      0 |     7 |    +1.6% |   -0.532 |       -7.7 |     46 | aluout[0]
+      46* |       1 |     210 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.5 |     46 | aluout[0]
+      47* |       1 |     211 |       23 |      0 |     7 |    +1.6% |   -0.526 |       -7.5 |     46 | aluout[0]
+      48* |       1 |     212 |       23 |      0 |     7 |    +1.6% |   -0.526 |       -7.4 |     46 | aluout[0]
+      49* |       1 |     213 |       23 |      0 |     7 |    +1.6% |   -0.526 |       -7.4 |     46 | aluout[0]
+      50* |       1 |     213 |       24 |      0 |     7 |    +1.6% |   -0.526 |       -7.4 |     46 | aluout[0]
+      51* |       2 |     213 |       24 |      0 |     7 |    +1.5% |   -0.526 |       -7.4 |     46 | aluout[0]
+      52* |       3 |     213 |       24 |      0 |     7 |    +1.5% |   -0.526 |       -7.3 |     46 | aluout[0]
+      53* |       1 |     210 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.5 |     46 | aluout[0]
+      54* |       1 |     211 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      55* |       1 |     213 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.5 |     46 | aluout[0]
+      56* |       1 |     214 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      57* |       1 |     215 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.5 |     46 | aluout[0]
+      58* |       1 |     216 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.5 |     46 | aluout[0]
+      59* |       2 |     216 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.7 |     46 | aluout[0]
+      60* |       3 |     216 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.7 |     46 | aluout[0]
+      61* |       1 |     211 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      62* |       1 |     212 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.6 |     46 | aluout[0]
+      63* |       1 |     213 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      64* |       1 |     215 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.6 |     46 | aluout[0]
+      65* |       2 |     215 |       23 |      0 |     7 |    +1.5% |   -0.527 |       -7.6 |     46 | aluout[0]
+      66* |       2 |     216 |       23 |      0 |     7 |    +1.6% |   -0.526 |       -7.5 |     46 | aluout[0]
+      67* |       2 |     216 |       23 |      0 |     8 |    +1.6% |   -0.526 |       -7.5 |     46 | aluout[0]
+      68* |       2 |     217 |       23 |      0 |     8 |    +1.6% |   -0.526 |       -7.4 |     46 | aluout[0]
+      69* |       3 |     217 |       23 |      0 |     8 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      70* |       1 |     213 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      71* |       1 |     214 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      72* |       1 |     215 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.5 |     46 | aluout[0]
+      73* |       2 |     215 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.7 |     46 | aluout[0]
+      74* |       3 |     215 |       23 |      0 |     7 |    +1.5% |   -0.528 |       -7.7 |     46 | aluout[0]
+      75* |       3 |     216 |       23 |      0 |     7 |    +1.6% |   -0.528 |       -7.1 |     46 | aluout[0]
+      76* |       3 |     216 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -8.8 |     46 | aluout[0]
+      77* |       1 |     213 |       23 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      78* |       1 |     213 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      79* |       1 |     214 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      80* |       2 |     214 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.3 |     46 | aluout[0]
+      81* |       3 |     214 |       25 |      0 |     7 |    +1.6% |   -0.527 |       -7.4 |     46 | aluout[0]
+      82* |       3 |     215 |       25 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      83* |       3 |     215 |       25 |      0 |     8 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      84* |       3 |     216 |       25 |      0 |     8 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      85* |       1 |     213 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      86* |       1 |     214 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      87* |       1 |     215 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -7.5 |     46 | aluout[0]
+      88* |       2 |     215 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -7.7 |     46 | aluout[0]
+      89* |       3 |     215 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -7.4 |     46 | aluout[0]
+      90* |       3 |     216 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -7.3 |     46 | aluout[0]
+      91* |       3 |     217 |       24 |      0 |     7 |    +1.6% |   -0.528 |       -7.4 |     45 | aluout[0]
+      92* |       1 |     213 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      93* |       1 |     214 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+      94* |       1 |     215 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.3 |     46 | aluout[0]
+      95* |       2 |     215 |       24 |      0 |     7 |    +1.6% |   -0.527 |       -7.4 |     46 | aluout[0]
+      96* |       2 |     216 |       24 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      97* |       2 |     217 |       24 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      98* |       2 |     218 |       24 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+      99* |       1 |     213 |       24 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     100* |       1 |     213 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     101* |       1 |     214 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     102* |       1 |     215 |       25 |      0 |     7 |    +1.6% |   -0.528 |       -7.5 |     46 | aluout[0]
+     103* |       2 |     215 |       25 |      0 |     7 |    +1.6% |   -0.528 |       -7.7 |     46 | aluout[0]
+     104* |       3 |     215 |       25 |      0 |     7 |    +1.6% |   -0.528 |       -7.4 |     46 | aluout[0]
+     105* |       3 |     216 |       25 |      0 |     7 |    +1.6% |   -0.528 |       -7.3 |     46 | aluout[0]
+     106* |       3 |     217 |       25 |      0 |     7 |    +1.6% |   -0.528 |       -7.2 |     46 | aluout[0]
+     107* |       1 |     213 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     108* |       1 |     214 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     109* |       1 |     215 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.3 |     46 | aluout[0]
+     110* |       2 |     215 |       25 |      0 |     7 |    +1.6% |   -0.527 |       -7.4 |     46 | aluout[0]
+     111* |       2 |     216 |       25 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+     112* |       2 |     217 |       25 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+     113* |       2 |     218 |       25 |      0 |     7 |    +1.6% |   -0.526 |       -7.3 |     46 | aluout[0]
+     114* |       1 |     213 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     115* |       1 |     214 |       25 |      0 |     7 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     116* |       1 |     214 |       25 |      0 |     8 |    +1.6% |   -0.525 |       -7.4 |     46 | aluout[0]
+     117* |       1 |     214 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     118* |       1 |     217 |       25 |      0 |    12 |    +1.6% |   -0.525 |       -7.2 |     45 | aluout[0]
+     119* |       2 |     217 |       25 |      0 |    12 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     120* |       2 |     217 |       26 |      0 |    12 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     121* |       3 |     217 |       26 |      0 |    12 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     122* |       3 |     218 |       26 |      0 |    12 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     123* |       3 |     219 |       26 |      0 |    12 |    +1.6% |   -0.525 |       -7.5 |     45 | aluout[0]
+     124* |       1 |     214 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     125* |       1 |     215 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     126* |       1 |     216 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     127* |       1 |     217 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     128* |       1 |     218 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     129* |       1 |     219 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     130* |       1 |     220 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     131* |       1 |     214 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     132* |       1 |     215 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     133* |       1 |     216 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     134* |       2 |     216 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     135* |       2 |     217 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     136* |       2 |     218 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.5 |     45 | aluout[0]
+     137* |       2 |     219 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.3 |     45 | aluout[0]
+     138* |       1 |     214 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     139* |       1 |     215 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     140* |       1 |     216 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+     141* |       1 |     217 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     142* |       1 |     218 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     143* |       1 |     219 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+     144* |       1 |     220 |       25 |      0 |     9 |    +1.6% |   -0.528 |       -7.5 |     45 | aluout[0]
+    final |       1 |     214 |       25 |      0 |     9 |    +1.6% |   -0.525 |       -7.4 |     45 | aluout[0]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 1 buffers.
+[INFO RSZ-0045] Inserted 25 buffers, 3 to split loads.
+[INFO RSZ-0051] Resized 214 instances: 209 up, 0 up match, 5 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 9 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 8.99s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.01s
+Took 9 seconds: repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -verbose
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:01.87[h:]min:sec. CPU time: user 1.84 sys 0.05 (101%). Peak memory: 98592KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 1387 moves: displacement total 378.1 u, max 8.7 u; HPWL 223757.2 -> 224077.1 u (+0.1 %).
+[INFO DPL-0500] Runtime: 0.05s
+check_placement -placeable -verbose
+estimate_parasitics -placement
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 78386 um^2 25% utilization.
+write_db ./results/sky130hd/riscv32i/u20_ar0.5_m6_d0.55/4_1_cts.odb
+write_sdc -no_timestamp ./results/sky130hd/riscv32i/u20_ar0.5_m6_d0.55/4_cts.sdc
+Elapsed time: 0:15.60[h:]min:sec. CPU time: user 20.46 sys 0.51 (134%). Peak memory: 281084KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          1        2     1.01       96 d34d63bdac

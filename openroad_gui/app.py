@@ -733,7 +733,7 @@ class OpenRoadGUI(tk.Tk):
         for i in (1, 2, 3):
             grid.columnconfigure(i, weight=1, minsize=58)
 
-        for i, col_title in enumerate(["Metric", "Predicted", "Actual", "Diff (%)"]):
+        for i, col_title in enumerate(["Metric", "Predicted", "Actual", "Pred. error"]):
             ttk.Label(grid, text=col_title, style="Secondary.TLabel",
                       font=("TkDefaultFont", 8, "bold")).grid(row=0, column=i, padx=2, pady=(0, 4), sticky="w")
 
@@ -741,7 +741,7 @@ class OpenRoadGUI(tk.Tk):
         self.ppa_rows = {}
         metrics = [
             ("Power (mW)", "power", "mW"),
-            ("Perf. WNS (ns)", "wns", "ns"),
+            ("WNS (ns, ASAP7: ps)", "wns", "ns"),
             ("Area (μm²)", "area", "μm²"),
         ]
 
@@ -1990,39 +1990,67 @@ class OpenRoadGUI(tk.Tk):
         self.ai_chat.config(state="disabled")
 
     def _run_ppa_prediction(self) -> None:
-        """Run PPA prediction using surrogate models and update Predicted column."""
-        if not HAS_INTELLIGENCE or self.surrogate_inference is None:
-            self._append_ai_chat("❌ Surrogate models not available. Check intelligence module initialization.")
-            return
+        """Predict final area and power from synthesis and floorplan results."""
+        for row in getattr(self, "ppa_rows", {}).values():
+            for column in ("pred", "actual", "diff"):
+                row[column].configure(text="—")
 
-        if not self.app_config.design_config:
+        cfg = self.app_config
+        if not cfg.design_config:
             self._append_ai_chat("❌ No active design selected. Set a config.mk first.")
             return
 
-        self._append_ai_chat("🔮 Running PPA prediction...")
-
         try:
-            features = self._build_surrogate_features()
-            if not features:
-                self._append_ai_chat("❌ Could not extract design features from config.mk")
-                return
+            import json
 
-            predictions = self.surrogate_inference.predict_ensemble(features)
+            import joblib
 
-            # Update Predicted column
-            self._update_ppa_predicted(predictions)
+            from openroad_gui.intelligence.data import ppa_features as pf
 
+            model_path = (Path(__file__).parent / "intelligence" / "models"
+                          / "saved" / "ppa_correction.pkl")
+            flow = cfg.flow_dir
+            run = Path(cfg.platform) / cfg.design_name / "base"
+            logs = flow / "logs" / run
+            synth = pf.load_synth(logs, flow / "reports" / run)
+            fp = json.loads((logs / "2_1_floorplan.json").read_text())
+
+            # Same SDC as training first, then the copy ORFS writes to results
+            sdc_paths = [
+                flow / "designs" / cfg.platform / cfg.design_name / "constraint.sdc",
+                flow / "results" / run / "2_floorplan.sdc",
+            ]
+            sdc = next((p for p in sdc_paths if p.is_file()), None)
+            clk = pf.read_clock(sdc.read_text()) if sdc else None
+            if not clk:
+                raise ValueError("No clock period found in the SDC files")
+
+            config = flow / cfg.design_config
+            util, aspect, density = pf.read_config(
+                config.read_text() if config.is_file() else "")
+            x = [pf.ppa_features(synth, fp, clk, util, aspect, density, cfg.platform)]
+
+            models = joblib.load(model_path)
+            area = fp["floorplan__design__instance__area"] * np.exp(models["area"].predict(x)[0])
+            power_w = fp["floorplan__power__total"] * np.exp(models["power"].predict(x)[0])
+            # Timing is the floorplan estimate, not an ML prediction
+            wns = min(0.0, float(fp["floorplan__timing__setup__ws"]))
+
+            self._ppa_clock = clk
+            self._update_ppa_predicted(
+                {"area": float(area), "power": float(power_w) * 1000, "wns": wns})
+
+            unit = "ps" if cfg.platform == "asap7" else "ns"
             self._append_ai_chat(
                 f"✅ PPA Prediction Complete:\n"
-                f"   Power: {predictions.get('power', 0):.1f} mW\n"
-                f"   WNS: {predictions.get('wns', 0):.2f} ns\n"
-                f"   Area: {predictions.get('area', 0):.0f} μm²\n"
-                f"   TNS: {predictions.get('tns', 0):.2f} ns"
+                f"   Power: {power_w * 1000:.1f} mW\n"
+                f"   Area: {area:.0f} μm²\n"
+                f"   WNS (floorplan estimate): {wns:.2f} {unit}"
             )
-            self.log_viewer.log_info(f"PPA prediction: WNS={predictions.get('wns', 0):.2f}, "
-                                     f"Area={predictions.get('area', 0):.0f}, "
-                                     f"Power={predictions.get('power', 0):.1f}\n")
-
+        except FileNotFoundError as e:
+            self._append_ai_chat(
+                f"❌ Missing file: {e.filename}. Run synthesis and floorplan, "
+                "and train the model with train_ppa first.")
         except Exception as e:
             self._append_ai_chat(f"❌ PPA prediction failed: {e}")
             self.log_viewer.log_error(f"PPA prediction error: {e}\n")
@@ -2256,6 +2284,16 @@ class OpenRoadGUI(tk.Tk):
                     power_watts = float(power_match.group(1))
                     ppa['power'] = power_watts * 1000
 
+            # Use the same timing definition as the prediction: min(0, setup slack)
+            logs_dir = self.app_config.flow_dir / "logs" / self.app_config.platform / self.app_config.design_name / "base"
+            for path in (logs_dir / "6_report.json", reports_dir / "6_report.json"):
+                if path.is_file():
+                    import json
+                    slack = json.loads(path.read_text()).get("finish__timing__setup__ws")
+                    if slack is not None:
+                        ppa["wns"] = min(0.0, float(slack))
+                    break
+
             return ppa if ppa else None
 
         except Exception as e:
@@ -2285,16 +2323,23 @@ class OpenRoadGUI(tk.Tk):
                 elif key == 'area':
                     row['actual'].configure(text=f"{actual_val:.0f}")
 
-                # Calculate Diff (%)
+                # Error of the prediction, relative to the actual value
                 try:
-                    pred_val = float(pred_text) if pred_text not in ("—", "") else 0
-                    if pred_val != 0:
-                        diff_pct = ((actual_val - pred_val) / abs(pred_val)) * 100
-                        diff_color = self.theme_manager.get_colors()["ACCENT_GREEN"] if diff_pct <= 0 else self.theme_manager.get_colors()["ACCENT_RED"]
-                        row['diff'].configure(text=f"{diff_pct:+.1f}%", foreground=diff_color)
+                    pred_val = float(pred_text)
+                    if key == "wns":
+                        delta = pred_val - actual_val
+                        unit = "ps" if self.app_config.platform == "asap7" else "ns"
+                        text = f"{delta:+.2f} {unit}"
+                        good = abs(delta) <= 0.05 * self._ppa_clock
                     else:
-                        row['diff'].configure(text="N/A", foreground=self.theme_manager.get_colors()["FG_SECONDARY"])
-                except (ValueError, ZeroDivisionError):
+                        pct = (pred_val - actual_val) / abs(actual_val) * 100
+                        text = f"{pct:+.1f}%"
+                        good = abs(pct) <= 15
+                    colors = self.theme_manager.get_colors()
+                    row['diff'].configure(
+                        text=text,
+                        foreground=colors["ACCENT_GREEN" if good else "ACCENT_RED"])
+                except (ValueError, ZeroDivisionError, AttributeError):
                     row['diff'].configure(text="N/A", foreground=self.theme_manager.get_colors()["FG_SECONDARY"])
 
     def _update_quick_metrics(self, ppa: dict) -> None:

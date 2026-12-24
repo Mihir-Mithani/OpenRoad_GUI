@@ -1,0 +1,185 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db -hier ./results/sky130hd/ibex/u30_ar1.0_m6_d0.7/1_synth.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/ibex/u30_ar1.0_m6_d0.7/1_synth.sdc
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 14045
+initialize_floorplan -utilization 30 -aspect_ratio 1.0 -core_space 6 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 30.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (6.000, 6.000) snapped to (6.440, 8.160).
+[INFO IFP-0001] Added 240 rows of 1426 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 668.540 668.540 ) um
+[INFO IFP-0101] Core BBox: (  6.440  8.160 ) ( 662.400 660.960 ) um
+[INFO IFP-0102] Core area:                       428210.688 um^2
+[INFO IFP-0103] Total instances area:            129314.022 um^2
+[INFO IFP-0104] Effective utilization:                0.302
+[INFO IFP-0105] Number of instances:                  14043
+source /home/ubuntu/OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /home/ubuntu/OpenROAD-flow-scripts/flow/designs/sky130hd/ibex/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+[INFO RSZ-0042] Inserted 15 tie sky130_fd_sc_hd__conb_1 instances.
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+[INFO RSZ-0042] Inserted 1 tie sky130_fd_sc_hd__conb_1 instances.
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 2061 violating endpoints
+[INFO RSZ-0154] Identified 2 critical arithmetic instances
+[INFO ODB-0496] swapMaster sanity check passed (0 failures)
+[INFO ODB-0496] swapMaster sanity check passed (0 failures)
+[INFO RSZ-0160] 2 arithmetic instances have swapped to improve 'setup' target
+repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[WARNING RSZ-2024] Experimental repair setup policy 'SetupParallelEvalPolicy' selected. Do not use this for production.
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |  -18.248 |   -26464.3 |   2061 | if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.err_q\[1\]$_DFFE_PP_/DE
+       1* |       0 |      33 |        0 |      0 |    10 |    +0.1% |  -16.167 |   -25746.1 |   2061 | if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.err_q\[1\]$_DFFE_PP_/DE
+       2* |       0 |     129 |        0 |      0 |    45 |    +0.3% |  -15.569 |   -25189.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       3* |       0 |     190 |        0 |      0 |    73 |    +0.5% |  -15.521 |   -24888.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       4* |       0 |     232 |        0 |      0 |    89 |    +0.6% |  -15.522 |   -24762.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       5* |       0 |     304 |        0 |      0 |   107 |    +0.7% |  -15.490 |   -24676.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       6* |       0 |     368 |        0 |      0 |   119 |    +0.9% |  -15.514 |   -24546.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       7* |       0 |     423 |        0 |      0 |   128 |    +1.1% |  -15.511 |   -24514.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       8* |       0 |     539 |        0 |      0 |   135 |    +1.4% |  -15.435 |   -24500.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+       9* |       0 |     552 |        0 |      0 |   138 |    +1.4% |  -15.436 |   -24469.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      10* |       0 |     605 |        0 |      0 |   143 |    +1.6% |  -15.436 |   -24448.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      11* |       0 |     640 |        0 |      0 |   148 |    +1.6% |  -15.441 |   -24442.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      12* |       0 |     658 |        0 |      0 |   149 |    +1.7% |  -15.441 |   -24441.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      13* |       0 |     673 |        0 |      0 |   150 |    +1.7% |  -15.442 |   -24440.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      14* |       0 |     687 |        0 |      0 |   152 |    +1.8% |  -15.442 |   -24435.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      15* |       0 |     687 |        0 |      0 |   152 |    +1.8% |  -15.442 |   -24435.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      16* |       0 |     701 |        0 |      0 |   154 |    +1.8% |  -15.429 |   -24436.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      17* |       0 |     714 |        0 |      0 |   155 |    +1.8% |  -15.429 |   -24433.7 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      18* |       0 |     721 |        0 |      0 |   156 |    +1.8% |  -15.429 |   -24432.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      19* |       0 |     721 |        0 |      0 |   156 |    +1.8% |  -15.429 |   -24432.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      20* |       0 |     736 |        0 |      0 |   157 |    +1.9% |  -15.451 |   -24432.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      21* |       0 |     750 |        0 |      0 |   159 |    +2.0% |  -15.438 |   -24425.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      22* |       0 |     764 |        0 |      0 |   160 |    +2.0% |  -15.436 |   -24423.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      23* |       0 |     764 |        0 |      0 |   160 |    +2.0% |  -15.436 |   -24423.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      24* |       0 |     779 |        0 |      0 |   161 |    +2.0% |  -15.437 |   -24422.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      25* |       0 |     794 |        0 |      0 |   162 |    +2.1% |  -15.437 |   -24420.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      26* |       0 |     804 |        0 |      0 |   164 |    +2.1% |  -15.440 |   -24419.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      27* |       0 |     804 |        0 |      0 |   165 |    +2.1% |  -15.434 |   -24419.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      28* |       0 |     804 |        0 |      0 |   167 |    +2.1% |  -15.421 |   -24413.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      29* |       0 |     804 |        0 |      0 |   167 |    +2.1% |  -15.421 |   -24413.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      30* |       0 |     804 |        0 |      0 |   168 |    +2.1% |  -15.417 |   -24411.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      31* |       0 |     805 |        0 |      0 |   168 |    +2.1% |  -15.402 |   -24409.0 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      32* |       0 |     805 |        0 |      0 |   168 |    +2.1% |  -15.402 |   -24409.0 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      33* |       0 |     806 |        0 |      0 |   168 |    +2.1% |  -15.400 |   -24408.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      34* |       0 |     807 |        0 |      0 |   168 |    +2.1% |  -15.398 |   -24410.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      35* |       0 |     808 |        0 |      0 |   168 |    +2.2% |  -15.393 |   -24408.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      36* |       0 |     809 |        0 |      0 |   169 |    +2.2% |  -15.392 |   -24406.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      37* |       0 |     810 |        0 |      0 |   169 |    +2.2% |  -15.370 |   -24400.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      38* |       0 |     813 |        0 |      0 |   172 |    +2.2% |  -15.342 |   -24380.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      39* |       0 |     815 |        0 |      0 |   175 |    +2.2% |  -15.300 |   -24356.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      40* |       0 |     816 |        0 |      0 |   175 |    +2.2% |  -15.300 |   -24356.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      41* |       0 |     817 |        0 |      0 |   175 |    +2.2% |  -15.304 |   -24360.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      42* |       0 |     818 |        0 |      0 |   175 |    +2.2% |  -15.314 |   -24362.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      43* |       0 |     818 |        0 |      0 |   176 |    +2.2% |  -15.317 |   -24363.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      44* |       0 |     819 |        0 |      0 |   176 |    +2.2% |  -15.306 |   -24364.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      45* |       0 |     819 |        0 |      0 |   177 |    +2.2% |  -15.302 |   -24363.0 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      46* |       0 |     815 |        0 |      0 |   175 |    +2.2% |  -15.300 |   -24356.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      47* |       0 |     816 |        0 |      0 |   175 |    +2.2% |  -15.301 |   -24357.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      48* |       0 |     816 |        0 |      0 |   176 |    +2.2% |  -15.286 |   -24350.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      49* |       0 |     817 |        0 |      0 |   177 |    +2.2% |  -15.289 |   -24350.7 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      50* |       0 |     817 |        0 |      0 |   178 |    +2.2% |  -15.281 |   -24338.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      51* |       0 |     817 |        0 |      0 |   180 |    +2.2% |  -15.276 |   -24335.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      52* |       0 |     817 |        0 |      0 |   181 |    +2.2% |  -15.276 |   -24335.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      53* |       0 |     817 |        0 |      0 |   182 |    +2.2% |  -15.276 |   -24335.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      54* |       0 |     817 |        0 |      0 |   183 |    +2.2% |  -15.276 |   -24335.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      55* |       0 |     817 |        0 |      0 |   184 |    +2.2% |  -15.261 |   -24330.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      56* |       0 |     818 |        0 |      0 |   184 |    +2.2% |  -15.259 |   -24332.7 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      57* |       0 |     819 |        0 |      0 |   184 |    +2.2% |  -15.248 |   -24328.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      58* |       0 |     819 |        0 |      0 |   186 |    +2.2% |  -15.244 |   -24326.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      59* |       0 |     822 |        0 |      0 |   187 |    +2.2% |  -15.230 |   -24321.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      60* |       0 |     823 |        0 |      0 |   188 |    +2.2% |  -15.243 |   -24324.9 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      61* |       0 |     824 |        0 |      0 |   188 |    +2.2% |  -15.248 |   -24333.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      62* |       0 |     825 |        0 |      0 |   188 |    +2.2% |  -15.230 |   -24318.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      63* |       0 |     826 |        0 |      0 |   189 |    +2.2% |  -15.217 |   -24314.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      64* |       0 |     827 |        0 |      0 |   190 |    +2.2% |  -15.200 |   -24310.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      65* |       0 |     830 |        0 |      0 |   192 |    +2.2% |  -15.197 |   -24306.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      66* |       0 |     832 |        0 |      0 |   195 |    +2.2% |  -15.190 |   -24302.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      67* |       0 |     834 |        0 |      0 |   198 |    +2.2% |  -15.178 |   -24295.8 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      68* |       0 |     837 |        0 |      0 |   202 |    +2.2% |  -15.170 |   -24293.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      69* |       0 |     837 |        0 |      0 |   204 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      70* |       0 |     837 |        0 |      0 |   205 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      71* |       0 |     837 |        0 |      0 |   206 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      72* |       0 |     837 |        0 |      0 |   207 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      73* |       0 |     837 |        0 |      0 |   208 |    +2.2% |  -15.170 |   -24293.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      74* |       0 |     837 |        0 |      0 |   209 |    +2.2% |  -15.170 |   -24293.6 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      75* |       0 |     837 |        0 |      0 |   202 |    +2.2% |  -15.170 |   -24293.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      76* |       0 |     837 |        0 |      0 |   203 |    +2.2% |  -15.170 |   -24293.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      77* |       0 |     837 |        0 |      0 |   204 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      78* |       0 |     837 |        0 |      0 |   205 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      79* |       0 |     837 |        0 |      0 |   206 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      80* |       0 |     837 |        0 |      0 |   207 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      81* |       0 |     837 |        0 |      0 |   208 |    +2.2% |  -15.170 |   -24293.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      82* |       0 |     837 |        0 |      0 |   202 |    +2.2% |  -15.170 |   -24293.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      83* |       0 |     837 |        0 |      0 |   203 |    +2.2% |  -15.170 |   -24293.2 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      84* |       0 |     837 |        0 |      0 |   204 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      85* |       0 |     837 |        0 |      0 |   205 |    +2.2% |  -15.170 |   -24293.3 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      86* |       0 |     837 |        0 |      0 |   206 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      87* |       0 |     837 |        0 |      0 |   207 |    +2.2% |  -15.170 |   -24293.4 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+      88* |       0 |     837 |        0 |      0 |   208 |    +2.2% |  -15.170 |   -24293.5 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+    final |       0 |     837 |        0 |      0 |   202 |    +2.2% |  -15.170 |   -24293.1 |   2061 | cs_registers_i.minstret_counter_i.counter_val_o\[0\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 837 instances: 837 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 202 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 26.10s
+Took 26 seconds: repair_timing -setup_margin 0 -hold_margin 0 -phases PARALLEL_EVAL -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 132691 um^2 31% utilization.
+write_db ./results/sky130hd/ibex/u30_ar1.0_m6_d0.7/2_1_floorplan.odb
+write_sdc -no_timestamp ./results/sky130hd/ibex/u30_ar1.0_m6_d0.7/2_1_floorplan.sdc
+Elapsed time: 0:30.91[h:]min:sec. CPU time: user 37.94 sys 0.46 (124%). Peak memory: 194892KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb         30       38     1.24      190 af4bbbd2b1
+2_1_floorplan          .sdc                                       29643ccfe6
