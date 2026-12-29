@@ -1953,39 +1953,131 @@ class OpenRoadGUI(tk.Tk):
         self._open_in_editor()
 
     def _clear_ai_chat(self) -> None:
+        self._ai_history = []
         self.ai_chat.config(state="normal")
         self.ai_chat.delete("1.0", tk.END)
         self.ai_chat.insert("1.0", "🤖 How can I help you with your design today?\n\n")
         self.ai_chat.config(state="disabled")
 
     def _ai_suggest_floorplan(self) -> None:
-        self._append_ai_chat("AI: Analyzing floorplan parameters...")
+        self._ask_ai("Suggest floorplan parameters (core utilization, aspect ratio, placement density) "
+                     "for this design and explain why.")
 
     def _ai_predict_ppa(self) -> None:
-        self._append_ai_chat("AI: Predicting PPA...")
+        self._run_ppa_prediction()  # local ML model, not the LLM
 
     def _ai_recommend_config(self) -> None:
-        self._append_ai_chat("AI: Recommending configuration...")
+        self._ask_ai("Recommend specific config.mk or SDC changes to improve timing, area and power.")
 
     def _ai_explain_sta(self) -> None:
-        self._append_ai_chat("AI: Explaining STA violations...")
+        self._ask_ai("Explain the worst setup path and why it violates or meets timing.")
 
     def _ai_fix_congestion(self) -> None:
-        self._append_ai_chat("AI: Analyzing routing congestion...")
+        self._ask_ai("Is there routing congestion? If so, how should I fix it?")
 
     def _ai_generate_tcl(self) -> None:
-        self._append_ai_chat("AI: Generating TCL script...")
+        self._ask_ai("Write a self-contained OpenROAD Tcl script that loads the latest finished stage of "
+                     "this design and reports the 10 worst setup paths, total power and design area. "
+                     "Use the real file names from the context.")
 
     def _send_ai_message(self) -> None:
-        msg = self.ai_input.get()
-        if msg:
-            self._append_ai_chat(f"You: {msg}")
+        msg = self.ai_input.get().strip()
+        if msg and self._ask_ai(msg):
             self.ai_input.delete(0, tk.END)
-            self._append_ai_chat(f"AI: Processing '{msg}'...")
 
-    def _append_ai_chat(self, text: str) -> None:
+    def _ai_confirm_upload(self) -> bool:
+        """Ask once per session before design data leaves the machine."""
+        if not getattr(self, "_ai_consented", False):
+            self._ai_consented = messagebox.askokcancel(
+                "Send design data to the AI service?",
+                "Your questions are sent to NVIDIA's cloud API together with excerpts of this "
+                "design's config.mk, SDC and reports.\n\nDo not continue with confidential designs.")
+        return self._ai_consented
+
+    def _ask_ai(self, question: str) -> bool:
+        """Ask the LLM in a background thread; the answer streams into the chat."""
+        if getattr(self, "_ai_busy", False):
+            self._append_ai_chat("AI: still answering the previous question...")
+            return False
+        if not self._ai_confirm_upload():
+            return False
+        self._ai_busy = True
+        history = getattr(self, "_ai_history", None)
+        if history is None:
+            history = self._ai_history = []
+        self._append_ai_chat(f"You: {question}")
+        self._append_ai_chat("AI: thinking...", tag="ai_pending")
+
+        cfg = self.app_config
+        panel = "; ".join(f"{k}: predicted {r['pred'].cget('text')}, actual {r['actual'].cget('text')}"
+                          for k, r in getattr(self, "ppa_rows", {}).items())
+        import queue
+
+        events = queue.Queue()  # the worker thread only talks to Tk through this queue
+        state = {"started": False}
+
+        def work() -> None:
+            error, answer = None, ""
+            try:
+                from openroad_gui import ai_client
+
+                prompt = (f"{ai_client.design_context(cfg)}\n\nPPA panel in the GUI: {panel}\n\n"
+                          f"Question: {question}")
+                answer = ai_client.chat(history[-6:] + [{"role": "user", "content": prompt}],
+                                        lambda text: events.put(("token", text)))
+                history.extend([{"role": "user", "content": question},
+                                {"role": "assistant", "content": answer}])
+            except Exception as e:
+                error = str(e)
+            events.put(("done", error, answer))
+
+        def poll() -> None:
+            finished = False
+            while True:
+                try:
+                    kind, *rest = events.get_nowait()
+                except queue.Empty:
+                    break
+                if kind == "token":
+                    if not state["started"]:
+                        state["started"] = True
+                        self._ai_drop_pending()
+                        self._ai_stream("AI: ")
+                    self._ai_stream(rest[0])
+                else:
+                    error, answer = rest
+                    finished = True
+                    self._ai_busy = False
+                    self._ai_drop_pending()
+                    if error:
+                        self._append_ai_chat(f"❌ {error}")
+                    elif not state["started"]:
+                        self._ai_stream(f"AI: {answer}\n\n")
+                    else:
+                        self._ai_stream("\n\n")
+            if not finished:
+                self.after(40, poll)
+
+        threading.Thread(target=work, daemon=True).start()
+        self.after(40, poll)
+        return True
+
+    def _ai_drop_pending(self) -> None:
+        ranges = self.ai_chat.tag_ranges("ai_pending")
+        if ranges:
+            self.ai_chat.config(state="normal")
+            self.ai_chat.delete(ranges[0], ranges[-1])
+            self.ai_chat.config(state="disabled")
+
+    def _ai_stream(self, text: str) -> None:
         self.ai_chat.config(state="normal")
-        self.ai_chat.insert(tk.END, text + "\n")
+        self.ai_chat.insert(tk.END, text)
+        self.ai_chat.see(tk.END)
+        self.ai_chat.config(state="disabled")
+
+    def _append_ai_chat(self, text: str, tag: str = "") -> None:
+        self.ai_chat.config(state="normal")
+        self.ai_chat.insert(tk.END, text + "\n", (tag,) if tag else ())
         self.ai_chat.see(tk.END)
         self.ai_chat.config(state="disabled")
 
