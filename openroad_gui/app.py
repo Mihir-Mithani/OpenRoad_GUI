@@ -351,21 +351,6 @@ class OpenRoadGUI(tk.Tk):
         )
         self.project_tree.pack(fill="both", expand=True)
 
-        # 5.2 Design Inputs
-        add_section("Design Inputs", [
-            ("RTL (Verilog/SV)", "📄", lambda: self._focus_input("rtl")),
-            ("Technology (Lib/LEF)", "🔬", lambda: self._focus_input("lib")),
-            ("Constraints (SDC)", "📋", lambda: self._focus_input("sdc")),
-            ("Floorplan / Config", "📐", lambda: self._focus_input("config")),
-        ])
-
-        # 5.3 Flow Configuration
-        add_section("Flow Configuration", [
-            ("Flow Steps", "🔢", self._show_flow_config),
-            ("Parameter Tuning", "🎛", self._show_param_tuning),
-            ("AI Optimization", "🤖", self._show_ai_optimization),
-        ])
-
         # 5.4 Run & Monitor
         add_section("Run & Monitor", [
             ("Start Flow", "▶", self._run_all),
@@ -544,15 +529,9 @@ class OpenRoadGUI(tk.Tk):
         self.ppa_frame.columnconfigure(0, weight=1)
         self._build_ppa_analysis()
 
-        # 3. Optimization Suggestions
-        self.opt_frame = ttk.LabelFrame(scrollable_frame, text="Optimization Suggestions", style="Card.TLabelframe")
-        self.opt_frame.grid(row=2, column=0, sticky="ew", padx=6, pady=4)
-        self.opt_frame.columnconfigure(0, weight=1)
-        self._build_optimization_suggestions()
-
-        # 4. Reports
+        # 3. Reports
         self.reports_frame = ttk.LabelFrame(scrollable_frame, text="Reports", style="Card.TLabelframe")
-        self.reports_frame.grid(row=3, column=0, sticky="ew", padx=6, pady=(4, 6))
+        self.reports_frame.grid(row=2, column=0, sticky="ew", padx=6, pady=(4, 6))
         self.reports_frame.columnconfigure(0, weight=1)
         self._build_reports_panel()
 
@@ -664,27 +643,22 @@ class OpenRoadGUI(tk.Tk):
         ttk.Button(header, text="Clear Chat", width=10, style="Secondary.TButton",
                    command=self._clear_ai_chat).pack(side="right")
 
-        self.ai_chat = tk.Text(f, height=7, width=10, wrap="word",
+        chat_box = ttk.Frame(f)
+        chat_box.pack(fill="both", expand=True, padx=8, pady=4)
+        self.ai_chat = tk.Text(chat_box, height=18, width=10, wrap="word",
                                font=(self.theme_manager.MONO_FONT_FAMILY, 10),
                                bg=colors["LOG_BG"], fg=colors["FG_PRIMARY"],
                                insertbackground=colors["FG_PRIMARY"], relief="flat",
                                borderwidth=0, highlightthickness=0, padx=8, pady=6)
         self.ai_chat._theme_bg = "LOG_BG"
         self.ai_chat._theme_fg = "FG_PRIMARY"
-        self.ai_chat.pack(fill="both", expand=True, padx=8, pady=4)
+        chat_scroll = ttk.Scrollbar(chat_box, orient="vertical", command=self.ai_chat.yview)
+        self.ai_chat.configure(yscrollcommand=chat_scroll.set)
+        chat_scroll.pack(side="right", fill="y")
+        self.ai_chat.pack(side="left", fill="both", expand=True)
         self.ai_chat.insert("1.0", "🤖 How can I help you with your design today?\n\n")
         self.ai_chat.config(state="disabled")
 
-        # Quick actions
-        for label, cmd in [
-            ("Suggest optimal floorplan parameters", self._ai_suggest_floorplan),
-            ("Predict PPA for current design", self._ai_predict_ppa),
-            ("Recommend better configuration", self._ai_recommend_config),
-            ("Explain STA violations", self._ai_explain_sta),
-            ("Help me fix routing congestion", self._ai_fix_congestion),
-            ("Generate TCL script for custom flow", self._ai_generate_tcl),
-        ]:
-            ttk.Button(f, text=label, command=cmd, style="Secondary.TButton").pack(fill="x", padx=8, pady=2)
 
         # Input row with placeholder overlay
         input_frame = ttk.Frame(f)
@@ -762,22 +736,6 @@ class OpenRoadGUI(tk.Tk):
             diff_val.grid(row=row_idx, column=3, padx=4, pady=3, sticky="w")
 
             self.ppa_rows[key] = {"pred": pred_val, "actual": actual_val, "diff": diff_val, "unit": unit}
-
-    def _build_optimization_suggestions(self) -> None:
-        f = self.opt_frame
-        f.configure(text="💡  Optimization Suggestions")
-        f.columnconfigure(0, weight=1)
-
-        # Apply Suggestion at the top-right of the card (it used to drop below the list)
-        header = ttk.Frame(f)
-        header.pack(fill="x", padx=8, pady=(6, 0))
-        ttk.Button(header, text="Apply Suggestion", style="Primary.TButton",
-                   command=self._apply_optimization).pack(side="right")
-
-        self.suggestions_frame = ttk.Frame(f)
-        self.suggestions_frame.pack(fill="both", expand=True, padx=8, pady=4)
-        ttk.Label(self.suggestions_frame, text="No suggestions yet.",
-                  style="Secondary.TLabel").pack(anchor="w", padx=8, pady=(4, 8))
 
     def _build_reports_panel(self) -> None:
         f = self.reports_frame
@@ -1879,22 +1837,7 @@ class OpenRoadGUI(tk.Tk):
         except OSError as exc:
             messagebox.showerror("Open failed", str(exc))
 
-    # ===== PLACEHOLDER HANDLERS FOR NEW UI NAVIGATION =====
-    def _focus_input(self, input_type: str) -> None:
-        self.log_viewer.log_info(f"Focus input: {input_type}\n")
-        entry = getattr(self, "_input_entries", {}).get(input_type)
-        if entry is not None:
-            entry.focus_set()
-
-    def _show_flow_config(self) -> None:
-        self.log_viewer.log_info("Show flow configuration\n")
-
-    def _show_param_tuning(self) -> None:
-        self.log_viewer.log_info("Show parameter tuning\n")
-
-    def _show_ai_optimization(self) -> None:
-        self.log_viewer.log_info("Show AI optimization\n")
-
+    # ===== SIDEBAR NAVIGATION HANDLERS =====
     def _focus_logs(self) -> None:
         # Bring the Flow Log tab to the front
         self.log_viewer.notebook.select(self.log_viewer.log_frame)
@@ -1959,27 +1902,6 @@ class OpenRoadGUI(tk.Tk):
         self.ai_chat.insert("1.0", "🤖 How can I help you with your design today?\n\n")
         self.ai_chat.config(state="disabled")
 
-    def _ai_suggest_floorplan(self) -> None:
-        self._ask_ai("Suggest floorplan parameters (core utilization, aspect ratio, placement density) "
-                     "for this design and explain why.")
-
-    def _ai_predict_ppa(self) -> None:
-        self._run_ppa_prediction()  # local ML model, not the LLM
-
-    def _ai_recommend_config(self) -> None:
-        self._ask_ai("Recommend specific config.mk or SDC changes to improve timing, area and power.")
-
-    def _ai_explain_sta(self) -> None:
-        self._ask_ai("Explain the worst setup path and why it violates or meets timing.")
-
-    def _ai_fix_congestion(self) -> None:
-        self._ask_ai("Is there routing congestion? If so, how should I fix it?")
-
-    def _ai_generate_tcl(self) -> None:
-        self._ask_ai("Write a self-contained OpenROAD Tcl script that loads the latest finished stage of "
-                     "this design and reports the 10 worst setup paths, total power and design area. "
-                     "Use the real file names from the context.")
-
     def _send_ai_message(self) -> None:
         msg = self.ai_input.get().strip()
         if msg and self._ask_ai(msg):
@@ -2005,6 +1927,7 @@ class OpenRoadGUI(tk.Tk):
         history = getattr(self, "_ai_history", None)
         if history is None:
             history = self._ai_history = []
+        self.__dict__.pop("_ai_md", None)
         self._append_ai_chat(f"You: {question}")
         self._append_ai_chat("AI: thinking...", tag="ai_pending")
 
@@ -2055,6 +1978,7 @@ class OpenRoadGUI(tk.Tk):
                         self._ai_stream(f"AI: {answer}\n\n")
                     else:
                         self._ai_stream("\n\n")
+                    self.__dict__.pop("_ai_md", None)
             if not finished:
                 self.after(40, poll)
 
@@ -2070,8 +1994,23 @@ class OpenRoadGUI(tk.Tk):
             self.ai_chat.config(state="disabled")
 
     def _ai_stream(self, text: str) -> None:
+        """Add streamed text to the chat, turning **bold** markers into real bold text."""
+        state = self.__dict__.setdefault("_ai_md", {"bold": False, "pending": ""})
+        if "ai_bold" not in self.ai_chat.tag_names():
+            from tkinter import font as tkfont
+
+            self._ai_bold_font = tkfont.Font(font=self.ai_chat.cget("font"))
+            self._ai_bold_font.configure(weight="bold")
+            self.ai_chat.tag_configure("ai_bold", font=self._ai_bold_font)
+        data, state["pending"] = state["pending"] + text, ""
+        if data.endswith("*") and not data.endswith("**"):
+            data, state["pending"] = data[:-1], "*"  # may be the first half of a ** marker
         self.ai_chat.config(state="normal")
-        self.ai_chat.insert(tk.END, text)
+        for i, part in enumerate(data.split("**")):
+            if i:
+                state["bold"] = not state["bold"]
+            if part:
+                self.ai_chat.insert(tk.END, part, ("ai_bold",) if state["bold"] else ())
         self.ai_chat.see(tk.END)
         self.ai_chat.config(state="disabled")
 
@@ -2477,9 +2416,6 @@ class OpenRoadGUI(tk.Tk):
         else:
             self._append_ai_chat("⚠️ Could not parse actual PPA from reports.")
             self.log_viewer.log_warning("Could not parse actual PPA from reports.\n")
-
-    def _apply_optimization(self) -> None:
-        self._append_ai_chat("Applying optimization...")
 
     def _find_latest_report(self, patterns: list[str]) -> Path | None:
         """Find the latest report file matching any of the given patterns."""

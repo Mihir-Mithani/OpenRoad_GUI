@@ -236,28 +236,7 @@ if __name__ == "__main__":
         raise SystemExit(f"FAILED: {e}")
 '''
 
-METHODS = r'''    def _ai_suggest_floorplan(self) -> None:
-        self._ask_ai("Suggest floorplan parameters (core utilization, aspect ratio, placement density) "
-                     "for this design and explain why.")
-
-    def _ai_predict_ppa(self) -> None:
-        self._run_ppa_prediction()  # local ML model, not the LLM
-
-    def _ai_recommend_config(self) -> None:
-        self._ask_ai("Recommend specific config.mk or SDC changes to improve timing, area and power.")
-
-    def _ai_explain_sta(self) -> None:
-        self._ask_ai("Explain the worst setup path and why it violates or meets timing.")
-
-    def _ai_fix_congestion(self) -> None:
-        self._ask_ai("Is there routing congestion? If so, how should I fix it?")
-
-    def _ai_generate_tcl(self) -> None:
-        self._ask_ai("Write a self-contained OpenROAD Tcl script that loads the latest finished stage of "
-                     "this design and reports the 10 worst setup paths, total power and design area. "
-                     "Use the real file names from the context.")
-
-    def _send_ai_message(self) -> None:
+METHODS = r'''    def _send_ai_message(self) -> None:
         msg = self.ai_input.get().strip()
         if msg and self._ask_ai(msg):
             self.ai_input.delete(0, tk.END)
@@ -282,6 +261,7 @@ METHODS = r'''    def _ai_suggest_floorplan(self) -> None:
         history = getattr(self, "_ai_history", None)
         if history is None:
             history = self._ai_history = []
+        self.__dict__.pop("_ai_md", None)
         self._append_ai_chat(f"You: {question}")
         self._append_ai_chat("AI: thinking...", tag="ai_pending")
 
@@ -332,6 +312,7 @@ METHODS = r'''    def _ai_suggest_floorplan(self) -> None:
                         self._ai_stream(f"AI: {answer}\n\n")
                     else:
                         self._ai_stream("\n\n")
+                    self.__dict__.pop("_ai_md", None)
             if not finished:
                 self.after(40, poll)
 
@@ -347,8 +328,23 @@ METHODS = r'''    def _ai_suggest_floorplan(self) -> None:
             self.ai_chat.config(state="disabled")
 
     def _ai_stream(self, text: str) -> None:
+        """Add streamed text to the chat, turning **bold** markers into real bold text."""
+        state = self.__dict__.setdefault("_ai_md", {"bold": False, "pending": ""})
+        if "ai_bold" not in self.ai_chat.tag_names():
+            from tkinter import font as tkfont
+
+            self._ai_bold_font = tkfont.Font(font=self.ai_chat.cget("font"))
+            self._ai_bold_font.configure(weight="bold")
+            self.ai_chat.tag_configure("ai_bold", font=self._ai_bold_font)
+        data, state["pending"] = state["pending"] + text, ""
+        if data.endswith("*") and not data.endswith("**"):
+            data, state["pending"] = data[:-1], "*"  # may be the first half of a ** marker
         self.ai_chat.config(state="normal")
-        self.ai_chat.insert(tk.END, text)
+        for i, part in enumerate(data.split("**")):
+            if i:
+                state["bold"] = not state["bold"]
+            if part:
+                self.ai_chat.insert(tk.END, part, ("ai_bold",) if state["bold"] else ())
         self.ai_chat.see(tk.END)
         self.ai_chat.config(state="disabled")
 
@@ -362,7 +358,8 @@ METHODS = r'''    def _ai_suggest_floorplan(self) -> None:
 
 app = Path("openroad_gui/app.py")
 src = app.read_text(encoding="utf-8")
-start, end = src.find("    def _ai_suggest_floorplan"), src.find("    def _run_ppa_prediction")
+starts = [i for i in (src.find("    def _ai_suggest_floorplan"), src.find("    def _send_ai_message")) if i >= 0]
+start, end = (min(starts) if starts else -1), src.find("    def _run_ppa_prediction")
 if start < 0 or end < start:
     raise SystemExit("Could not find the chat methods in openroad_gui/app.py (run from the repo root).")
 if not app.with_suffix(".py.bak").exists():
@@ -371,6 +368,24 @@ src = src[:start] + METHODS + src[end:]
 head = "    def _clear_ai_chat(self) -> None:\n"
 if head + "        self._ai_history = []\n" not in src:
     src = src.replace(head, head + "        self._ai_history = []\n", 1)
+old_text = '        self.ai_chat = tk.Text(f, height=7, width=10, wrap="word",'
+if old_text in src:  # first run only: give the chat a taller window with a scrollbar
+    src = src.replace(
+        old_text,
+        '        chat_box = ttk.Frame(f)\n'
+        '        chat_box.pack(fill="both", expand=True, padx=8, pady=4)\n'
+        '        self.ai_chat = tk.Text(chat_box, height=18, width=10, wrap="word",', 1)
+    src = src.replace(
+        '        self.ai_chat.pack(fill="both", expand=True, padx=8, pady=4)\n',
+        '        chat_scroll = ttk.Scrollbar(chat_box, orient="vertical", command=self.ai_chat.yview)\n'
+        '        self.ai_chat.configure(yscrollcommand=chat_scroll.set)\n'
+        '        chat_scroll.pack(side="right", fill="y")\n'
+        '        self.ai_chat.pack(side="left", fill="both", expand=True)\n', 1)
+quick = src.find("        # Quick actions\n")
+if quick >= 0:  # the six preset-prompt buttons
+    tail = '.pack(fill="x", padx=8, pady=2)\n'
+    src = src[:quick] + src[src.index(tail, quick) + len(tail):]
+src = src.replace("tk.Text(chat_box, height=12,", "tk.Text(chat_box, height=18,")
 app.write_text(src, encoding="utf-8")
 Path("openroad_gui/ai_client.py").write_text(CLIENT, encoding="utf-8")
 print("AI chat connected. Next, find a model that works for your key:  python -m openroad_gui.ai_client --probe")
