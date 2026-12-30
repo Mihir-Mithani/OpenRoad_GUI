@@ -320,28 +320,20 @@ class OpenRoadGUI(tk.Tk):
         window = canvas.create_window((0, 0), window=inner, anchor="nw")
 
         inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
-        canvas.bind("<Configure>", lambda e: canvas.itemconfig(window, width=e.width))
+        def fit_window(event) -> None:
+            # stretch the content to the rail so the tree can use the free height
+            canvas.itemconfig(window, width=event.width,
+                              height=max(event.height, inner.winfo_reqheight()))
+
+        canvas.bind("<Configure>", fit_window)
         canvas.configure(yscrollcommand=scrollbar.set)
         canvas.grid(row=0, column=0, sticky="nsew")
         scrollbar.grid(row=0, column=1, sticky="ns")
         self._register_scroll_canvas(canvas)
 
-        def add_section(title, items, primary_first=False):
-            section = ttk.Frame(inner, style="Sidebar.TFrame")
-            section.pack(fill="x", padx=10, pady=(10, 2))
-            ttk.Label(section, text=title, style="Sidebar.Bold.TLabel").pack(anchor="w", pady=(0, 4))
-            for idx, (label, icon, cmd) in enumerate(items):
-                style = "Primary.TButton" if (primary_first and idx == 0) else "Nav.TButton"
-                ttk.Button(
-                    section,
-                    text=f"{icon}  {label}",
-                    style=style,
-                    command=cmd,
-                ).pack(fill="x", pady=1)
-
         # Project tree (existing widget, unchanged behaviour) sits directly under Project
         tree_holder = ttk.Frame(inner, style="Sidebar.TFrame", height=520)
-        tree_holder.pack(fill="x", padx=10, pady=(10, 4))
+        tree_holder.pack(fill="both", expand=True, padx=10, pady=(10, 4))
         tree_holder.pack_propagate(False)
         self.project_tree = ProjectTree(
             tree_holder,
@@ -350,29 +342,6 @@ class OpenRoadGUI(tk.Tk):
             on_open_or_gui=self._open_or_gui_for_file,
         )
         self.project_tree.pack(fill="both", expand=True)
-
-        # 5.4 Run & Monitor
-        add_section("Run & Monitor", [
-            ("Start Flow", "▶", self._run_all),
-            ("Stop", "⏹", self._stop_flow),
-            ("View Logs", "📋", self._focus_logs),
-        ])
-
-        # 5.5 Results & Analysis
-        add_section("Results & Analysis", [
-            ("Reports (PPA)", "📊", self._show_reports),
-            ("Layout Viewer", "📐", self._show_layout_viewer),
-            ("Timing Analysis", "⏱", self._show_timing_analysis),
-            ("Power Analysis", "⚡", self._show_power_analysis),
-            ("DRC/LVS", "✅", self._show_drc_lvs),
-        ])
-
-        # 5.6 Utilities
-        add_section("Utilities", [
-            ("Scripting (TCL)", "📝", self._open_tcl_console),
-            ("Docs & Help", "📖", self._show_help),
-            ("About", "ℹ", self._show_about),
-        ])
 
         ttk.Frame(inner, style="Sidebar.TFrame", height=12).pack()
 
@@ -509,17 +478,22 @@ class OpenRoadGUI(tk.Tk):
 
         canvas_window = canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
         canvas.configure(yscrollcommand=scrollbar.set)
-        canvas.bind("<Configure>", lambda e: canvas.itemconfig(canvas_window, width=e.width))
+        def fit_window(event) -> None:
+            canvas.itemconfig(canvas_window, width=event.width,
+                              height=max(event.height, scrollable_frame.winfo_reqheight()))
+
+        canvas.bind("<Configure>", fit_window)
 
         scrollbar.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
         self._register_scroll_canvas(canvas)
 
         scrollable_frame.columnconfigure(0, weight=1)
+        scrollable_frame.rowconfigure(0, weight=1)  # the AI chat row takes the free height
 
         # 1. AI Assistant
         self.ai_frame = ttk.LabelFrame(scrollable_frame, text="AI Assistant", style="Card.TLabelframe")
-        self.ai_frame.grid(row=0, column=0, sticky="ew", padx=6, pady=(6, 4))
+        self.ai_frame.grid(row=0, column=0, sticky="nsew", padx=6, pady=(6, 4))
         self.ai_frame.columnconfigure(0, weight=1)
         self._build_ai_assistant()
 
@@ -645,7 +619,7 @@ class OpenRoadGUI(tk.Tk):
 
         chat_box = ttk.Frame(f)
         chat_box.pack(fill="both", expand=True, padx=8, pady=4)
-        self.ai_chat = tk.Text(chat_box, height=18, width=10, wrap="word",
+        self.ai_chat = tk.Text(chat_box, height=10, width=10, wrap="word",
                                font=(self.theme_manager.MONO_FONT_FAMILY, 10),
                                bg=colors["LOG_BG"], fg=colors["FG_PRIMARY"],
                                insertbackground=colors["FG_PRIMARY"], relief="flat",
@@ -1838,29 +1812,9 @@ class OpenRoadGUI(tk.Tk):
             messagebox.showerror("Open failed", str(exc))
 
     # ===== SIDEBAR NAVIGATION HANDLERS =====
-    def _focus_logs(self) -> None:
-        # Bring the Flow Log tab to the front
-        self.log_viewer.notebook.select(self.log_viewer.log_frame)
-        self.log_viewer.text.focus_set()
-
-    def _show_reports(self) -> None:
-        self._open_reports_folder()
-
-    def _show_layout_viewer(self) -> None:
-        self._view_default_gds()
-
-    def _show_timing_analysis(self) -> None:
-        self.log_viewer.log_info("Show timing analysis\n")
-
-    def _show_power_analysis(self) -> None:
-        self.log_viewer.log_info("Show power analysis\n")
-
     def _show_drc_lvs(self) -> None:
         """Run DRC then LVS (make drc / make lvs) and show the violation counts."""
         self._run_signoff([FlowStage.DRC, FlowStage.LVS])
-
-    def _open_tcl_console(self) -> None:
-        self.log_viewer.log_info("Open TCL console\n")
 
     def _show_home(self) -> None:
         self.log_viewer.log_info("Show home view\n")
